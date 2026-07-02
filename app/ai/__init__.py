@@ -1,13 +1,13 @@
 import os
 
 APP_ENV = os.getenv("APP_ENV", "production")
-
+print(APP_ENV)
 if APP_ENV == "development":
-    from .mock_ai import marketfactory
-    from .mock_ai import scenario_engine
+    from app.mock_ai.marketfactory import MarketFactoryMock as MarketFactory
+    from app.mock_ai.scenario_engine import SimpleScenarioEngineMock as ScenarioEngine
 else:
-    from .game import marketfactory
-    from .game import scenario_engine
+    from app.game.marketfactory import MarketFactory
+    from app.game.scenario_engine import SimpleScenarioEngine as ScenarioEngine
 
 def get_market_factory(*args, **kwargs):
     return MarketFactory(*args, **kwargs)

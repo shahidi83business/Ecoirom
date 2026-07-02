@@ -20,7 +20,7 @@ class TelegramBotAPI:
             await self.session.close()
             self.session = None
 
-    async def get_updates(self, offset=None):
+    async def get_updates(self, offset=None,timeout = None):
 
         if self.session is None:
             raise RuntimeError("Session is not started. Call await bot.start() first.")
@@ -31,8 +31,9 @@ class TelegramBotAPI:
 
         if offset is not None:
             params["offset"] = offset
-
+        print(url)
         async with self.session.get(url, params=params) as r:
+            print(await r.json())
             return await r.json()
 
     async def send_message(self, chat_id, text, keyboard=None, reply_markup=None):

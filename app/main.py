@@ -4,7 +4,8 @@ import os
 import logging
 from dotenv import load_dotenv
 
-# Helpers & Models
+load_dotenv()
+
 from app.data.db_helper import connect_to_database
 from app.bot.telegramapi import TelegramBotAPI
 from app.data.models import UserProfile, Scenario, Decision
@@ -17,7 +18,6 @@ from app.services.judge_service import JudgeService
 from app.game.deal_service import DealService
 from app.bot.callback_manager import CallbackManager
 
-load_dotenv()
 bot = TelegramBotAPI(os.getenv("BASE_URL") + os.getenv("BOT_TOKEN"))
 market_factory = get_market_factory()
 
@@ -249,7 +249,8 @@ async def main():
     global callback_manager
 
     await connect_to_database()
-    await market_factory.load_from_db()
+    if os.getenv('APP_ENV') == 'production':
+        await market_factory.load_from_db()
 
     deal_service = DealService()
 
@@ -274,10 +275,10 @@ async def main():
     offset = 0
 
     while True:
+        print("fucking test")
         updates = await bot.get_updates(offset=offset, timeout=30)
 
         results = updates.get("result", [])
-
         if results:
             for update in results:
                 offset = update["update_id"] + 1

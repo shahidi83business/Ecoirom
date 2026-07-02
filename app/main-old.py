@@ -534,6 +534,8 @@ async def main():
     offset = None
     try:
         while True:
+            print("fucking test")
+
             updates = await bot.get_updates(offset)
             for update in updates.get("result", []):
                 offset = update["update_id"] + 1
