@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Oracle - Prisoner's Dilemma - EconArena</title>
+    <link href="./css/output.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-[#030718] font-[Inter] text-white pb-12 antialiased">
+    <!-- Floating Notification Toasts Container -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-md w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
+
+    <!-- Container wrapper matching target site -->
+    <div class="max-w-[1000px] mx-auto px-4">
+
+        <!-- header section -->
+        <div class="mt-[20px] sm:mt-[30px] flex flex-row gap-3 items-center">
+            <!-- arrow -->
+            <a href="index.html"
+                class="w-[35px] h-[35px] flex justify-center rounded-xl items-center bg-[#334155] text-[#94A3B8] hover:bg-[#475569] hover:text-white transition-all cursor-pointer shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-arrow-left h-5 w-5 text-slate-400">
+                    <path d="m12 19-7-7 7-7"></path>
+                    <path d="M19 12H5"></path>
+                </svg>
+            </a>
+
+            <!-- bot icon logo -->
+            <div
+                class="w-[45px] h-[45px] flex justify-center items-center rounded-xl bg-[#240F23] border border-[#51174F] text-[#E26FF3] shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-brain h-6 w-6">
+                    <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z">
+                    </path>
+                    <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z">
+                    </path>
+                    <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path>
+                </svg>
+            </div>
+
+            <!-- text -->
+            <div class="flex flex-col w-fit items-start">
+                <div class="flex flex-row gap-1 justify-center items-center h-fit">
+                    <p class="font-bold text-[#E26FF3] text-[12px]">vs</p>
+                    <p class="font-bold text-[#E26FF3] text-[16px]">THE ORACLE</p>
+                </div>
+                <div class="w-fit">
+                    <p class="text-[#64748B] text-[13px]">Pattern-Matching ML</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- first box -->
+        <div
+            class="w-full mt-[20px] sm:mt-[30px] flex flex-col gap-3 items-center h-fit p-2.5 sm:p-3 bg-[#0F121D] border border-[#282A35] rounded-xl">
+            <!-- top part -->
+            <div class="w-full flex flex-row justify-between items-center h-fit p-1 sm:p-2">
+                <!-- left -->
+                <div class="flex flex-row gap-2.5 sm:gap-3 justify-center items-center">
+                    <div class="w-fit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-trophy w-4 h-4 text-amber-400">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                        </svg>
+                    </div>
+                    <div class="w-fit flex flex-col justify-center items-start">
+                        <p class="font-bold text-[11px] text-[#84858A]">SCORE</p>
+                        <p id="totalScoreText" class="text-white text-[15px] font-semibold">0</p>
+                    </div>
+                </div>
+                <!-- right -->
+                <div class="flex flex-row gap-2 w-fit">
+
+                    <div
+                        class="w-fit pl-2.5 pr-2.5 pt-1 pb-1 flex flex-row gap-1.5 sm:gap-2 justify-center items-center bg-[#1A1D27] border border-[#32343F] rounded-full">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-target w-3.5 h-3.5 text-cyan-300">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+
+                        <p id="roundProgressText" class="font-bold text-white text-[12px]">1/10</p>
+                    </div>
+
+
+                    <div
+                        class="w-fit pl-2.5 pr-2.5 pt-1 pb-1 flex flex-row gap-1.5 sm:gap-2 justify-center items-center bg-[#31261B] border border-[#6F551E] rounded-full">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-coins w-3.5 h-3.5 text-amber-300">
+                            <circle cx="8" cy="8" r="6"></circle>
+                            <path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path>
+                            <path d="M7 6h1v4"></path>
+                            <path d="m16.71 13.88.7.71-2.82 2.82"></path>
+                        </svg>
+
+                        <p id="coinsCountText" class="font-bold text-[#FCE58A] text-[12px]">40</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- lines -->
+            <div id="roundIndicatorLines" class="w-full flex flex-row gap-1 sm:gap-1.5 justify-center items-center">
+                <div class="h-1.5 rounded-full flex-1 min-w-1 bg-white/70"></div>
+                <div class="h-1.5 rounded-full flex-1 min-w-1 bg-white/10"></div>
+                <div class="h-1.5 rounded-full flex-1 min-w-1 bg-white/10"></div>
+                <div class="h-1.5 rounded-full flex-1 min-w-1 bg-white/10"></div>
+                <div class="h-1.5 rounded-full flex-1 min-w-1 bg-white/10"></div>
+                <div class="h-1.5 rounded-full flex-1 min-w-1 bg-white/10"></div>
+                <div class="h-1.5 rounded-full flex-1 min-w-1 bg-white/10"></div>
+                <div class="h-1.5 rounded-full flex-1 min-w-1 bg-white/10"></div>
+                <div class="h-1.5 rounded-full flex-1 min-w-1 bg-white/10"></div>
+                <div class="h-1.5 rounded-full flex-1 min-w-1 bg-white/10"></div>
+            </div>
+
+            <!-- green box -->
+            <div class="w-full rounded-2xl bg-[#102531] border border-[#214C58] p-2.5 sm:p-3">
+                <!-- top -->
+                <div class="w-full flex flex-row justify-between items-center">
+                    <!-- left -->
+                    <div class="flex flex-row w-fit justify-center items-center gap-2">
+                        <div
+                            class="w-7 h-7 flex justify-center items-center bg-[#283B44] border border-[#3B6F7B] rounded-xl shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-target h-4 w-4 text-cyan-200">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="6"></circle>
+                                <circle cx="12" cy="12" r="2"></circle>
+                            </svg>
+                        </div>
+                        <div class="w-fit flex flex-col justify-center items-start">
+                            <p class="font-bold text-[11px] text-[#C3C9CB]">MARATHON <span
+                                    class="px-1.5 py-0.5 text-[9px] rounded bg-[#283B44] text-amber-300">⚡ 250 XP</span>
+                            </p>
+                            <p class="text-white text-[11px] font-semibold text-[#C3C9CB]">Finish 5 games this session
+                            </p>
+                        </div>
+                    </div>
+                    <!-- right -->
+                    <div class="w-fit">
+                        <div
+                            class="w-fit pl-2.5 pr-2.5 pt-1 pb-1 flex flex-row gap-2 justify-center items-center bg-[#283B44] rounded-full">
+                            <p id="questProgressText" class="font-bold text-white text-[12px]">0/5</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- line -->
+                <div class="w-full relative h-[5px] bg-[#283C46] rounded-full mt-2.5 overflow-hidden">
+                    <div id="questProgressBar"
+                        class="w-[6%] bg-[#80DAFA] absolute left-0 rounded-full h-full transition-all"></div>
+                </div>
+
+                <!-- bottom -->
+                <button type="button"
+                    class="w-full bg-[#263944] border items-center border-[#3C4E56] hover:border-[#4E646E] flex flex-row justify-between mt-2.5 rounded-xl px-3 py-2 transition-all cursor-pointer">
+                    <p class="text-[#d7f7fa] font-bold text-[11px] sm:text-xs">5 more finished games keeps the streak
+                        alive.</p>
+                    <div class="flex flex-row gap-2 sm:gap-3 justify-center items-center text-[#CBF5F9] shrink-0">
+                        <p class="text-[10px] sm:text-[11px] font-bold">View quests</p>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-arrow-right h-3 w-3">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+
+            <!-- last part -->
+            <div class="flex w-full flex-row gap-2 items-center">
+                <p class="font-bold text-[10px] text-[#77787F] pl-1 sm:pl-2"> MOMENTUM</p>
+                <div class="w-16 relative h-2 bg-[#272934] rounded-full overflow-hidden">
+                    <div id="momentumBar"
+                        class="w-[0%] bg-[#ffffff] absolute left-0 rounded-full h-full transition-all"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- second red box -->
+        <div
+            class="w-full mt-[20px] sm:mt-[30px] flex flex-col gap-3 items-center h-fit p-2.5 sm:p-3 bg-[#1B0A19] border border-[#51172A] rounded-xl">
+            <!-- top part -->
+            <div class="w-full flex flex-row justify-between items-center h-fit p-1">
+                <!-- left -->
+                <div class="flex flex-row gap-3 justify-center items-center">
+                    <div class="w-fit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-swords h-4 w-4 shrink-0 text-rose-400">
+                            <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline>
+                            <line x1="13" x2="19" y1="19" y2="13"></line>
+                            <line x1="16" x2="20" y1="16" y2="20"></line>
+                            <line x1="19" x2="21" y1="21" y2="19"></line>
+                            <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"></polyline>
+                            <line x1="5" x2="9" y1="14" y2="18"></line>
+                            <line x1="7" x2="4" y1="17" y2="20"></line>
+                            <line x1="3" x2="5" y1="19" y2="21"></line>
+                        </svg>
+                    </div>
+                    <div class="w-fit flex flex-col justify-center items-start">
+                        <p class="font-bold text-[13px] text-white">RIVAL POLICY PRO</p>
+                        <p class="text-[#707484] text-[11px]">Pace target 105</p>
+                    </div>
+                </div>
+                <!-- right -->
+                <div class="flex flex-col w-fit justify-end text-right">
+                    <p id="rivalBehindText" class="text-[#FDA4AF] font-bold text-[12px]">105 behind</p>
+                    <p class="text-[#707484] text-[10px]">Goal 1,050</p>
+                </div>
+            </div>
+            <!-- line -->
+            <div class="w-full relative h-[5px] bg-[#130E19] rounded-full mt-1 overflow-hidden">
+                <div id="rivalProgressBar"
+                    class="w-[0%] bg-[#FDA4AF] absolute left-0 rounded-full h-full transition-all"></div>
+            </div>
+
+            <!-- green box -->
+            <div class="w-full p-1 rounded-full flex flex-row justify-between items-center h-fit bg-[#130E19]">
+                <!-- left -->
+                <div class="flex flex-row gap-2 justify-center items-center">
+                    <div class="w-fit ml-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-flag h-3.5 w-3.5 shrink-0 text-amber-400">
+                            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                            <line x1="4" x2="4" y1="22" y2="15"></line>
+                        </svg>
+                    </div>
+
+                    <div class="w-fit flex flex-row gap-2 justify-center items-center">
+                        <p class="font-bold text-[11px] text-white">CLEAN READ</p>
+                        <p class="text-[#707484] text-[10px]">Score 85%+ accuracy</p>
+                    </div>
+                </div>
+                <!-- right -->
+                <div class="flex w-fit">
+                    <p class="text-[#ECC649] font-bold text-[12px] mr-2">+20</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 eleman power-ups box -->
+        <div class="flex flex-row flex-wrap justify-center items-center gap-2 m-auto mt-4 w-full">
+            <!-- first -->
+            <button id="powerup2xBtn" type="button"
+                class="relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl border transition-all min-w-[64px] bg-white/5 border-white/10 hover:bg-white/10 hover:border-amber-400/40 cursor-pointer active:scale-95">
+                <p class="text-lg leading-none">⚡</p>
+
+                <span class="flex items-center gap-0.5 text-[10px] font-bold tabular-nums text-amber-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-coins w-2.5 h-2.5">
+                        <circle cx="8" cy="8" r="6"></circle>
+                        <path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path>
+                        <path d="M7 6h1v4"></path>
+                        <path d="m16.71 13.88.7.71-2.82 2.82"></path>
+                    </svg>
+                    40
+                </span>
+            </button>
+
+            <!-- second -->
+            <button id="powerupShieldBtn" type="button" disabled
+                class="relative flex flex-col items-center gap-0.5 px-3 py-1.5 min-w-[64px] rounded-xl border bg-white/[0.03] border-white/5 opacity-40 cursor-not-allowed transition-all">
+                <p class="text-lg leading-none">🛡️</p>
+
+                <span class="flex items-center gap-0.5 text-[10px] font-bold tabular-nums text-white/40">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-coins w-2.5 h-2.5">
+                        <circle cx="8" cy="8" r="6"></circle>
+                        <path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path>
+                        <path d="M7 6h1v4"></path>
+                        <path d="m16.71 13.88.7.71-2.82 2.82"></path>
+                    </svg>
+                    50
+                </span>
+            </button>
+
+            <!-- third -->
+            <button id="powerupFireBtn" type="button"
+                class="relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl border transition-all min-w-[64px] bg-white/5 border-white/10 hover:bg-white/10 hover:border-amber-400/40 cursor-pointer active:scale-95">
+                <p class="text-lg leading-none">🔥</p>
+
+                <span class="flex items-center gap-0.5 text-[10px] font-bold tabular-nums text-amber-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-coins w-2.5 h-2.5">
+                        <circle cx="8" cy="8" r="6"></circle>
+                        <path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path>
+                        <path d="M7 6h1v4"></path>
+                        <path d="m16.71 13.88.7.71-2.82 2.82"></path>
+                    </svg>
+                    35
+                </span>
+            </button>
+        </div>
+
+        <!-- bottom part -->
+        <div class="flex flex-col lg:flex-row mt-5 gap-5 items-start w-full">
+            <!-- left side -->
+            <div class="flex flex-col gap-3 w-full lg:flex-1 min-w-0">
+                <!-- result box -->
+                <div class="w-full grid grid-cols-3 gap-2.5 sm:gap-3">
+
+                    <!-- YOU -->
+                    <div
+                        class="h-24 sm:h-27 rounded-2xl bg-[#04111C] border border-[#063130] flex flex-col items-center justify-center gap-1.5">
+                        <p class="text-[11px] sm:text-[12px] tracking-wider text-[#1D7B5F] font-bold">YOU</p>
+                        <p id="youRoundScoreText"
+                            class="text-[28px] sm:text-[34px] leading-none font-bold text-[#34D399]">0</p>
+                    </div>
+
+                    <!-- EVEN -->
+                    <div
+                        class="h-24 sm:h-27 rounded-2xl bg-[#0F1524] border border-[#293347] flex items-center justify-center">
+                        <p id="matchStatusText" class="text-lg sm:text-xl font-bold text-[#8C9AAF]">EVEN</p>
+                    </div>
+
+                    <!-- BOT -->
+                    <div
+                        class="h-24 sm:h-27 rounded-2xl bg-[#170B1B] border border-[#3E1224] flex flex-col items-center justify-center gap-1.5">
+                        <p class="text-[11px] sm:text-[12px] tracking-wider text-[#803A4A] font-bold">BOT</p>
+                        <p id="botRoundScoreText"
+                            class="text-[28px] sm:text-[34px] leading-none font-bold text-[#FB7185]">0</p>
+                    </div>
+                </div>
+
+                <!-- Strategy read -->
+                <div
+                    class="w-full rounded-2xl h-fit p-3.5 sm:p-5 border border-[#1E293B] bg-[#0D1326] flex flex-col gap-2">
+
+                    <div class="flex h-fit flex-col w-full p-3 bg-[#0D2438] rounded-2xl border border-[#0C4A5F]">
+                        <div class="flex flex-row justify-between items-center">
+                            <div class="flex gap-2 flex-row items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-search h-4 w-4 text-cyan-300">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.3-4.3"></path>
+                                </svg>
+                                <p class="text-xs font-bold text-[#67E8F9]">STRATEGY READ</p>
+                            </div>
+
+                            <p class="text-[11px] text-[#67798E] font-semibold">required</p>
+                        </div>
+                        <p class="text-bold text-[#748499] text-[12px] sm:text-[13px] mt-2 leading-relaxed">Predict the
+                            bot first. Correct reads add utility and can save a betrayal round.</p>
+
+                        <!-- Strategy Read 2 columns side-by-side -->
+                        <div class="grid grid-cols-2 mt-3 gap-2">
+                            <button id="readCoopBtn" type="button"
+                                class="w-full text-[#94A3B8] h-fit px-1.5 sm:px-3 py-2 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-[#1A8BA2] transition-all font-semibold text-[10px] sm:text-[11px] cursor-pointer text-center truncate">
+                                BOT WILL COOPERATE
+                            </button>
+
+                            <button id="readDefectBtn" type="button"
+                                class="w-full text-[#94A3B8] h-fit px-1.5 sm:px-3 py-2 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-[#1A8BA2] transition-all font-semibold text-[10px] sm:text-[11px] cursor-pointer text-center truncate">
+                                BOT WILL DEFECT
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Commitment Signal -->
+                    <div class="flex h-fit flex-col w-full p-3 bg-[#090E1F] rounded-2xl border border-slate-700 mt-2">
+
+                        <div class="flex flex-row justify-between items-center mb-3">
+                            <div class="flex gap-2 flex-row items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-lock h-4 w-4 text-amber-300">
+                                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                                <p class="text-xs font-bold text-amber-300">COMMITMENT SIGNAL</p>
+                            </div>
+
+                            <p class="text-[11px] text-[#67798E] font-semibold">affects payoff</p>
+                        </div>
+
+                        <!-- Stacked 1 column on mobile, 3 cols on sm+ -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <!-- TRUST -->
+                            <button id="signalTrustBtn" type="button"
+                                class="w-full p-2.5 sm:p-3 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-amber-300 transition-all font-semibold text-[12px] flex flex-col gap-1 justify-center cursor-pointer text-left min-h-[110px]">
+                                <div class="flex flex-row gap-1.5 items-center">
+                                    <span class="text-emerald-300"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-handshake h-4 w-4">
+                                            <path d="m11 17 2 2a1 1 0 1 0 3-3"></path>
+                                            <path
+                                                d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4">
+                                            </path>
+                                            <path d="m21 3 1 11h-2"></path>
+                                            <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"></path>
+                                            <path d="M3 4h8"></path>
+                                        </svg></span>
+
+                                    <p class="font-bold text-[10px] sm:text-[11px] text-[#94A3B8]">TRUST SIGNAL</p>
+                                </div>
+                                <p class="text-[9px] sm:text-[10px] text-slate-300 font-medium">Reward clean cooperation
+                                </p>
+                                <p class="text-[8px] sm:text-[9px] text-slate-500 leading-tight">Gain +1 when both
+                                    cooperate. Lose 1 if you defect after promising trust.</p>
+                            </button>
+
+                            <!-- GUARDED -->
+                            <button id="signalGuardedBtn" type="button"
+                                class="w-full p-2.5 sm:p-3 bg-[#082F43] border border-[#1A8BA2] rounded-xl transition-all font-semibold text-[12px] flex flex-col gap-1 justify-between cursor-pointer text-left min-h-[110px]">
+                                <div class="flex flex-row gap-1.5 items-center">
+                                    <span class="text-[#CFFAFE]"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-shield h-4 w-4">
+                                            <path
+                                                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z">
+                                            </path>
+                                        </svg></span>
+
+                                    <p class="font-bold text-[10px] sm:text-[11px] text-[#C7F2F7]">GUARDED SIGNAL</p>
+                                </div>
+                                <p class="text-[9px] sm:text-[10px] text-[#C7F2F7] font-medium">Limit betrayal pain</p>
+                                <p class="text-[8px] sm:text-[9px] text-[#8DB8C0] leading-tight">Gain +1 if you
+                                    cooperate and the rival defects. Otherwise stay neutral.</p>
+                            </button>
+
+                            <!-- PRESSURE -->
+                            <button id="signalPressureBtn" type="button"
+                                class="w-full p-2.5 sm:p-3 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-amber-300 transition-all font-semibold text-[12px] flex flex-col gap-1 justify-between cursor-pointer text-left min-h-[110px]">
+                                <div class="flex flex-row gap-1.5 items-center">
+                                    <span class="text-rose-300"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-swords h-4 w-4">
+                                            <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline>
+                                            <line x1="13" x2="19" y1="19" y2="13"></line>
+                                            <line x1="16" x2="20" y1="16" y2="20"></line>
+                                            <line x1="19" x2="21" y1="21" y2="19"></line>
+                                            <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"></polyline>
+                                            <line x1="5" x2="9" y1="14" y2="18"></line>
+                                            <line x1="7" x2="4" y1="17" y2="20"></line>
+                                            <line x1="3" x2="5" y1="19" y2="21"></line>
+                                        </svg></span>
+                                    <p class="font-bold text-[10px] sm:text-[11px] text-[#94A3B8]">PRESSURE SIGNAL</p>
+                                </div>
+                                <p class="text-[9px] sm:text-[10px] text-slate-300 font-medium">Reward hard leverage</p>
+                                <p class="text-[8px] sm:text-[9px] text-slate-500 leading-tight">Gain +2 when you defect
+                                    on a cooperator. Lose 1 if both sides defect.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- move box -->
+                    <div class="flex flex-col gap-2.5 h-fit items-center w-full mt-3">
+                        <p class="text-[#8593A9] text-sm">Choose your move</p>
+
+                        <div class="grid grid-cols-2 gap-3 w-full">
+                            <button id="moveCooperateBtn" type="button"
+                                class="flex flex-col gap-1 items-center justify-center w-full h-[150px] sm:h-[160px] bg-[#0B242D] border-2 border-emerald-500/30 hover:border-emerald-400 transition-all rounded-2xl cursor-pointer active:scale-95 group">
+
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="lucide lucide-shield h-9 w-9 sm:h-10 sm:w-10 text-emerald-400 mb-2 sm:mb-3 group-hover:scale-110 transition-transform">
+                                    <path
+                                        d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z">
+                                    </path>
+                                </svg>
+
+                                <p class="text-[#34D399] text-base sm:text-lg font-bold">COOPERATE</p>
+                                <p class="text-slate-600 text-[11px]">Trust</p>
+                            </button>
+
+                            <button id="moveDefectBtn" type="button"
+                                class="flex flex-col gap-1 items-center justify-center w-full h-[150px] sm:h-[160px] bg-[#31142A] border-2 border-rose-500/30 hover:border-rose-400 transition-all rounded-2xl cursor-pointer active:scale-95 group">
+
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="lucide lucide-swords h-9 w-9 sm:h-10 sm:w-10 text-rose-400 mb-2 sm:mb-3 group-hover:scale-110 transition-transform">
+                                    <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline>
+                                    <line x1="13" x2="19" y1="19" y2="13"></line>
+                                    <line x1="16" x2="20" y1="16" y2="20"></line>
+                                    <line x1="19" x2="21" y1="21" y2="19"></line>
+                                    <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"></polyline>
+                                    <line x1="5" x2="9" y1="14" y2="18"></line>
+                                    <line x1="7" x2="4" y1="17" y2="20"></line>
+                                    <line x1="3" x2="5" y1="19" y2="21"></line>
+                                </svg>
+
+                                <p class="text-rose-400 text-base sm:text-lg font-bold">DEFECT</p>
+                                <p class="text-slate-600 text-[11px]">Betray</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tactical Powerups -->
+                    <div class="flex flex-col gap-2 border-t border-slate-800 pt-3 mt-3">
+                        <p class="text-slate-600 text-[9px] text-center font-bold tracking-wide uppercase">TACTICAL
+                            POWERUPS</p>
+
+                        <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+                            <!-- SCAN powerup -->
+                            <button id="scanPowerupBtn" type="button"
+                                class="flex flex-col justify-between gap-1 w-full bg-[#0C2335] border border-[#095D74] border-2 p-2 sm:p-2.5 rounded-xl text-left cursor-pointer hover:border-cyan-300 transition-all min-h-[72px]">
+                                <div class="flex flex-row justify-between items-center w-full">
+                                    <div class="flex flex-row gap-1 text-cyan-300 items-center min-w-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-eye h-3 w-3 shrink-0">
+                                            <path
+                                                d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0">
+                                            </path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        <p class="text-cyan-300 text-[10px] sm:text-[11px] font-bold uppercase truncate">
+                                            SCAN</p>
+                                    </div>
+                                    <p id="scanCountBadge" class="text-[8px] sm:text-[9px] text-slate-500 font-mono shrink-0 ml-1">1</p>
+                                </div>
+                                <p id="scanStatusDesc"
+                                    class="text-[9px] sm:text-[10px] text-slate-400 leading-snug">Peek the bot's next move before you commit.</p>
+                            </button>
+
+                            <!-- INSURANCE powerup -->
+                            <button id="insurancePowerupBtn" type="button"
+                                class="flex flex-col justify-between gap-1 w-full bg-[#082F43] border border-[#1A8BA2] p-2 sm:p-2.5 rounded-xl text-left cursor-pointer hover:border-cyan-200 transition-all min-h-[72px]">
+                                <div class="flex flex-row justify-between items-center w-full">
+                                    <div class="flex flex-row gap-1 text-[#CFFAFE] items-center min-w-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-shield h-3 w-3 shrink-0">
+                                            <path
+                                                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z">
+                                            </path>
+                                        </svg>
+                                        <p
+                                            class="text-[#CFFAFE] text-[10px] sm:text-[11px] font-bold uppercase truncate">
+                                            INSURANCE</p>
+                                    </div>
+                                    <p id="insuranceCountBadge" class="text-[8px] sm:text-[9px] text-slate-500 font-mono shrink-0 ml-1">1</p>
+                                </div>
+                                <p class="text-[9px] sm:text-[10px] text-[#8DB8C0] leading-snug">If betrayed this round, you take no loss (still get +1).</p>
+                            </button>
+
+                            <!-- DOUBLE DOWN powerup -->
+                            <button id="doublePowerupBtn" type="button"
+                                class="flex flex-col justify-between gap-1 w-full bg-[#0D1C2E] border border-slate-700 p-2 sm:p-2.5 rounded-xl text-left cursor-pointer hover:border-amber-400 transition-all min-h-[72px]">
+                                <div class="flex flex-row justify-between items-start w-full">
+                                    <div class="flex flex-row gap-1 text-amber-300 items-center min-w-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-trending-up h-3 w-3 shrink-0 mt-0.5">
+                                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                                            <polyline points="16 7 22 7 22 13"></polyline>
+                                        </svg>
+                                        <p
+                                            class="text-amber-300 text-[10px] sm:text-[11px] font-bold uppercase leading-tight">
+                                            DOUBLE DOWN</p>
+                                    </div>
+                                    <p id="doubleCountBadge" class="text-[8px] sm:text-[9px] text-slate-500 font-mono shrink-0 ml-0.5">1</p>
+                                </div>
+                                <p class="text-[9px] sm:text-[10px] text-slate-400 leading-snug">Double the points YOU earn this round (gain or pain).</p>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- right side -->
+            <div class="flex flex-col gap-4 w-full lg:flex-1 min-w-0">
+                <!-- CUMULATIVE SCORE -->
+                <div class="flex flex-col p-4 rounded-2xl w-full h-fit border border-[#1E293B] bg-[#0B1123]">
+
+                    <div class="flex flex-row justify-between items-center w-full">
+
+                        <p class="text-[#4F5E73] font-semibold text-[13px] tracking-wide">CUMULATIVE SCORE</p>
+
+                        <div class="flex flex-row justify-center items-center gap-2 w-fit">
+                            <div class="flex flex-row justify-center items-center gap-1">
+                                <span class="inline-block rounded-full w-2 h-2 bg-[#34D399]"></span>
+                                <p class="text-[#707C90] text-[12px]">You</p>
+                            </div>
+                    </div>
+                    <div class="flex flex-col items-center rounded-2xl bg-[#0E1527] border border-[#1E293B] w-full mt-3 p-3 relative">
+                        <div class="w-full h-[220px] sm:h-[250px] relative">
+                            <canvas id="cumulativeScoreCanvas" class="w-full h-full block"></canvas>
+                            <div id="chartPlaceholderText" class="text-slate-500 flex flex-row gap-1.5 absolute inset-0 m-auto w-fit h-fit pointer-events-none items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    class="lucide lucide-chart-column h-4 w-4">
+                                    <path d="M3 3v16a2 2 0 0 0 2 2h16"></path>
+                                    <path d="M18 17V9"></path>
+                                    <path d="M13 17V5"></path>
+                                    <path d="M8 17v-3"></path>
+                                </svg>
+                                <p class="text-[13px] sm:text-[14px]">Chart data will appear here</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-row justify-center items-center gap-4 mt-2">
+                            <div class="flex flex-row items-center gap-1.5">
+                                <span class="inline-block rounded-full w-2.5 h-2.5 bg-[#34D399]"></span>
+                                <p class="text-[#707C90] text-[12px] font-medium">You</p>
+                            </div>
+                            <div class="flex flex-row items-center gap-1.5">
+                                <span class="inline-block rounded-full w-2.5 h-2.5 bg-[#FB7185]"></span>
+                                <p class="text-[#707C90] text-[12px] font-medium">Bot</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- cooperation rate -->
+                <div class="flex flex-col p-4 sm:p-5 rounded-2xl w-full h-fit border border-[#1E293B] bg-[#0B1123]">
+                    <p class="text-[13px] text-slate-500 tracking-wide">COOPERATION RATE</p>
+
+                    <div class="flex items-center gap-3 mb-3 mt-3">
+                        <div class="flex-1 h-3 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="cooperationRateBar"
+                                class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-300"
+                                style="width: 50%;">
+                            </div>
+                        </div>
+                        <span id="cooperationRateText"
+                            class="text-sm font-bold font-mono text-emerald-400 w-12 text-right">50%</span>
+                    </div>
+                    <div class="flex flex-row justify-between items-center">
+                        <p class="text-[9px] tracking-tight text-slate-600">Always Defect</p>
+                        <p class="text-[10px] tracking-tight text-slate-600">Always Cooperate</p>
+                    </div>
+                </div>
+
+                <!-- PSYCHOLOGICAL PROFILE -->
+                <div
+                    class="flex flex-col p-4 sm:p-5 rounded-2xl w-full h-fit border gap-2 bg-gradient-to-br from-violet-500/10 to-purple-500/5 border-violet-500/20">
+                    <p class="text-[#8C75D5] text-[12px] font-semibold tracking-wide">PSYCHOLOGICAL PROFILE</p>
+                    <div class="flex flex-row gap-2 items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-brain h-5 w-5 text-violet-400">
+                            <path
+                                d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z">
+                            </path>
+                            <path
+                                d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z">
+                            </path>
+                            <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path>
+                        </svg>
+                        <p id="psyProfileTitle" class="text-[14px] text-[#94A3B8] font-bold">Analyzing...</p>
+                    </div>
+                    <p id="psyProfileDesc" class="text-[#5C6A81] text-[12px]">Based on 0 rounds of play pattern analysis
+                    </p>
+                </div>
+
+                <!-- STRATEGY READ DESK -->
+                <div
+                    class="flex flex-col p-4 sm:p-5 rounded-2xl w-full h-fit border gap-2 border-[#074357] bg-[#041A2C]">
+                    <div class="flex flex-row justify-between items-center">
+                        <p class="text-[#5CD2E3] font-semibold text-[12px]">STRATEGY READ DESK</p>
+                        <p id="readDeskCountText" class="text-[10px] text-slate-500">0/0 reads</p>
+                    </div>
+                    <!-- boxes -->
+                    <div class="flex flex-row justify-center items-center gap-2 sm:gap-3">
+                        <!-- box1 -->
+                        <div
+                            class="flex flex-col gap-1 bg-[#031022] rounded-2xl border border-[#1E293B] w-1/3 py-3 justify-center items-center">
+                            <p id="readDeskHitRateText" class="text-[16px] sm:text-[17px] text-cyan-300 font-bold">0%
+                            </p>
+                            <p class="text-[10px] text-slate-500">Hit Rate</p>
+                        </div>
+                        <!-- box2 -->
+                        <div
+                            class="flex flex-col gap-1 bg-[#031022] rounded-2xl border border-[#1E293B] w-1/3 py-3 justify-center items-center">
+                            <p id="readDeskIntelPtsText" class="text-[16px] sm:text-[17px] text-emerald-300 font-bold">
+                                +0</p>
+                            <p class="text-[10px] text-slate-500">Intel Pts</p>
+                        </div>
+                        <!-- box3 -->
+                        <div
+                            class="flex flex-col gap-1 bg-[#031022] rounded-2xl border border-[#1E293B] w-1/3 py-3 justify-center items-center">
+                            <p id="readDeskSavesText" class="text-[16px] sm:text-[17px] text-amber-300 font-bold">0</p>
+                            <p class="text-[10px] text-slate-500">Saves</p>
+                        </div>
+                    </div>
+                    <p class="text-[11px] sm:text-[12px] text-slate-400">Every correct call adds utility; streaks
+                        increase the bonus.</p>
+                </div>
+
+                <!-- PAYOFF MATRIX -->
+                <div class="w-full rounded-2xl border border-[#1E293B]/70 bg-[#0B1223] px-4 sm:px-6 py-4 sm:py-5">
+                    <h3 class="text-xs uppercase text-[#64748B] text-center tracking-[0.25em] mb-3 font-mono">
+                        PAYOFF MATRIX
+                    </h3>
+
+                    <div class="grid grid-cols-3 gap-1.5 text-center max-w-[200px] mx-auto">
+                        <div></div>
+                        <div class="text-[#34D399] text-[10px] font-mono font-bold">BOT: C</div>
+                        <div class="text-[#FB7185] text-[10px] font-mono font-bold">BOT: D</div>
+                        <div class="text-[#34D399] text-[10px] font-mono font-bold flex items-center justify-center">
+                            YOU: C</div>
+                        <div id="cellCC"
+                            class="flex items-center justify-center p-1.5 rounded border border-[#155E52] bg-[#102C2B] transition-all">
+                            <span class="text-[11px] text-white font-mono font-bold">+3, +3</span>
+                        </div>
+                        <div id="cellCD"
+                            class="flex items-center justify-center p-1.5 rounded border border-[#5A2743] bg-[#291827] transition-all">
+                            <span class="text-[11px] text-white font-mono font-bold">0, +5</span>
+                        </div>
+                        <div class="text-[#FB7185] text-[10px] font-mono font-bold flex items-center justify-center">
+                            YOU: D</div>
+                        <div id="cellDC"
+                            class="flex items-center justify-center p-1.5 rounded border border-[#5A2743] bg-[#291827] transition-all">
+                            <span class="text-[11px] text-white font-mono font-bold">+5, 0</span>
+                        </div>
+                        <div id="cellDD"
+                            class="flex items-center justify-center p-1.5 rounded border border-[#475569] bg-[#1F2937] transition-all">
+                            <span class="text-[11px] text-white font-mono font-bold">+1, +1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OPPONENT INTEL -->
+                <div
+                    class="flex flex-col p-4 sm:p-5 rounded-2xl w-full h-fit border gap-2 border-[#51174F] bg-[#240F23]">
+                    <div class="flex flex-row justify-between items-center">
+                        <p class="text-slate-500 text-[12px]">OPPONENT INTEL</p>
+                        <p id="opponentStatusText" class="text-[10px] font-semibold text-slate-400">WAITING</p>
+                    </div>
+                    <div class="flex flex-row items-center gap-2 text-[#E26FF3]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-brain h-5 w-5 sm:h-6 sm:w-6">
+                            <path
+                                d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z">
+                            </path>
+                            <path
+                                d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z">
+                            </path>
+                            <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path>
+                            <path d="M17.599 6.5a3 3 0 0 0 .399-1.375"></path>
+                            <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path>
+                            <path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path>
+                            <path d="M19.938 10.5a4 4 0 0 1 .585.396"></path>
+                            <path d="M6 18a4 4 0 0 1-1.967-.516"></path>
+                            <path d="M19.967 17.484A4 4 0 0 1 18 18"></path>
+                        </svg>
+                        <p class="text-[#E26FF3] text-[18px] sm:text-[20px] font-bold">THE ORACLE</p>
+                    </div>
+
+                    <p class="text-[13px] sm:text-[14px] text-slate-400 leading-relaxed">Learns your tendencies and
+                        exploits them. Becomes deadlier the more you play. Be unpredictable.</p>
+                </div>
+
+                <!-- MOVE TIMELINE -->
+                <div
+                    class="flex flex-col p-4 sm:p-5 rounded-2xl w-full h-fit border gap-2 border-[#182234] bg-[#0D1324] overflow-hidden">
+                    <div class="flex flex-row justify-between items-center mb-1">
+                        <p class="text-slate-500 text-[11px] font-mono font-bold tracking-wider">MOVE TIMELINE</p>
+                        <div class="flex flex-row gap-3 text-[10px] font-mono">
+                            <span class="flex items-center gap-1 text-[#34D399]"><span
+                                    class="w-2 h-2 rounded-full bg-[#34D399]"></span>C</span>
+                            <span class="flex items-center gap-1 text-[#FB7185]"><span
+                                    class="w-2 h-2 rounded-full bg-[#FB7185]"></span>D</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto pb-1">
+                        <div class="flex flex-col gap-2 min-w-[320px]">
+                            <!-- YOU Row -->
+                            <div class="flex flex-row items-center gap-2">
+                                <span class="text-[10px] text-slate-500 font-mono w-7 shrink-0">YOU</span>
+                                <div id="timelineYouRow" class="flex-1 grid grid-cols-10 gap-1.5">
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BOT Row -->
+                            <div class="flex flex-row items-center gap-2">
+                                <span class="text-[10px] text-slate-500 font-mono w-7 shrink-0">BOT</span>
+                                <div id="timelineBotRow" class="flex-1 grid grid-cols-10 gap-1.5">
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                    <div
+                                        class="h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- R# Row -->
+                            <div class="flex flex-row items-center gap-2 mt-1">
+                                <span class="text-[10px] text-slate-500 font-mono w-7 shrink-0">R#</span>
+                                <div class="flex-1 grid grid-cols-10 gap-1.5 text-center font-mono text-[10px]">
+                                    <span class="text-slate-500">1</span>
+                                    <span class="text-slate-500">2</span>
+                                    <span class="text-slate-500">3</span>
+                                    <span class="text-slate-500">4</span>
+                                    <span class="text-slate-500">5</span>
+                                    <span class="text-slate-500">6</span>
+                                    <span class="text-amber-400 font-bold">7 ×2</span>
+                                    <span class="text-amber-400 font-bold">8 ×2</span>
+                                    <span class="text-amber-400 font-bold">9 ×3</span>
+                                    <span class="text-amber-400 font-bold">10 ×3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Match Summary Modal -->
+    <div id="gameSummaryModal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div
+            class="bg-[#0F172A] border border-[#1E293B] rounded-2xl max-w-md w-full p-6 flex flex-col gap-4 text-center shadow-2xl">
+            <div
+                class="w-12 h-12 rounded-full bg-fuchsia-500/20 text-fuchsia-400 flex items-center justify-center mx-auto border border-fuchsia-500/30">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-trophy">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                    <path d="M4 22h16"></path>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-white">MATCH COMPLETED</h2>
+            <p id="summaryHeadline" class="text-sm text-fuchsia-300 font-semibold">You finished all 10 rounds!</p>
+            <div
+                class="grid grid-cols-2 gap-2 bg-[#0B101D] p-3 rounded-xl border border-slate-800 text-xs text-slate-300">
+                <div><span class="text-slate-500 block">Your Score</span><span id="finalYouScore"
+                        class="text-base font-bold text-[#34D399]">0</span></div>
+                <div><span class="text-slate-500 block">Bot Score</span><span id="finalBotScore"
+                        class="text-base font-bold text-[#FB7185]">0</span></div>
+                <div class="mt-2"><span class="text-slate-500 block">Cooperation Rate</span><span id="finalCoopRate"
+                        class="text-base font-bold text-white">50%</span></div>
+                <div class="mt-2"><span class="text-slate-500 block">Read Accuracy</span><span id="finalReadAcc"
+                        class="text-base font-bold text-cyan-300">0%</span></div>
+            </div>
+            <div class="flex flex-row gap-3 mt-2">
+                <button id="restartGameBtn"
+                    class="flex-1 py-2.5 bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold text-sm rounded-xl transition-all cursor-pointer">
+                    PLAY AGAIN
+                </button>
+                <a href="index.html"
+                    class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm rounded-xl transition-all cursor-pointer flex items-center justify-center">
+                    RETURN TO ARENA
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client-side Game Script for The Oracle -->
+    <script>
+        (function () {
+            // Pattern-Matching ML Protocol Bot Move
+            function getBotMove(youHist, r) {
+                if (r === 1 || youHist.length === 0) return 'C';
+                const defectRatio = youHist.filter(m => m === 'D').length / youHist.length;
+                if (defectRatio > 0.4) return 'D';
+                return Math.random() < 0.6 ? 'C' : 'D';
+            }
+
+            // Game State
+            let currentRound = 1;
+            const maxRounds = 10;
+            let youTotalScore = 0;
+            let botTotalScore = 0;
+            let coins = 40;
+
+            let selectedStrategyRead = null;
+            let selectedSignal = 'GUARDED';
+            let active2x = false;
+            let activeFire = false;
+            let activeInsurance = false;
+
+            const youHistory = [];
+            const botHistory = [];
+            const scoreHistory = [{ you: 0, bot: 0 }];
+
+            let readAttempts = 0;
+            let readHits = 0;
+            let intelPoints = 0;
+            let saves = 0;
+
+            // DOM Elements
+            const totalScoreText = document.getElementById('totalScoreText');
+            const roundProgressText = document.getElementById('roundProgressText');
+            const coinsCountText = document.getElementById('coinsCountText');
+            const roundIndicatorLines = document.getElementById('roundIndicatorLines').children;
+
+            const youRoundScoreText = document.getElementById('youRoundScoreText');
+            const botRoundScoreText = document.getElementById('botRoundScoreText');
+            const matchStatusText = document.getElementById('matchStatusText');
+
+            const readCoopBtn = document.getElementById('readCoopBtn');
+            const readDefectBtn = document.getElementById('readDefectBtn');
+
+            const signalTrustBtn = document.getElementById('signalTrustBtn');
+            const signalGuardedBtn = document.getElementById('signalGuardedBtn');
+            const signalPressureBtn = document.getElementById('signalPressureBtn');
+
+            const moveCooperateBtn = document.getElementById('moveCooperateBtn');
+            const moveDefectBtn = document.getElementById('moveDefectBtn');
+
+            const powerup2xBtn = document.getElementById('powerup2xBtn');
+            const powerupFireBtn = document.getElementById('powerupFireBtn');
+            const scanPowerupBtn = document.getElementById('scanPowerupBtn');
+            const insurancePowerupBtn = document.getElementById('insurancePowerupBtn');
+            const doublePowerupBtn = document.getElementById('doublePowerupBtn');
+            const scanStatusDesc = document.getElementById('scanStatusDesc');
+
+            const cellCC = document.getElementById('cellCC');
+            const cellCD = document.getElementById('cellCD');
+            const cellDC = document.getElementById('cellDC');
+            const cellDD = document.getElementById('cellDD');
+
+            const cooperationRateBar = document.getElementById('cooperationRateBar');
+            const cooperationRateText = document.getElementById('cooperationRateText');
+            const psyProfileTitle = document.getElementById('psyProfileTitle');
+            const psyProfileDesc = document.getElementById('psyProfileDesc');
+
+            const readDeskCountText = document.getElementById('readDeskCountText');
+            const readDeskHitRateText = document.getElementById('readDeskHitRateText');
+            const readDeskIntelPtsText = document.getElementById('readDeskIntelPtsText');
+            const readDeskSavesText = document.getElementById('readDeskSavesText');
+
+            const rivalBehindText = document.getElementById('rivalBehindText');
+            const rivalProgressBar = document.getElementById('rivalProgressBar');
+            const momentumBar = document.getElementById('momentumBar');
+            const questProgressBar = document.getElementById('questProgressBar');
+            const questProgressText = document.getElementById('questProgressText');
+
+            const timelineYouRow = document.getElementById('timelineYouRow').children;
+            const timelineBotRow = document.getElementById('timelineBotRow').children;
+            const chartPlaceholderText = document.getElementById('chartPlaceholderText');
+
+            const gameSummaryModal = document.getElementById('gameSummaryModal');
+            const restartGameBtn = document.getElementById('restartGameBtn');
+            const canvas = document.getElementById('cumulativeScoreCanvas');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                if (!canvas) return;
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = rect.width * (window.devicePixelRatio || 1);
+                canvas.height = rect.height * (window.devicePixelRatio || 1);
+                ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+                drawChart();
+            }
+            window.addEventListener('resize', resizeCanvas);
+            setTimeout(resizeCanvas, 100);
+
+            // Strategy Read Buttons
+            readCoopBtn.addEventListener('click', function () {
+                selectedStrategyRead = 'C';
+                readCoopBtn.className = 'w-full text-white h-fit px-1.5 sm:px-3 py-2 bg-[#0A293A] border-2 border-[#22D3EE] rounded-xl font-bold text-[10px] sm:text-[11px] transition-all cursor-pointer text-center truncate';
+                readDefectBtn.className = 'w-full text-[#94A3B8] h-fit px-1.5 sm:px-3 py-2 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-[#1A8BA2] transition-all font-semibold text-[10px] sm:text-[11px] cursor-pointer text-center truncate';
+            });
+
+            readDefectBtn.addEventListener('click', function () {
+                selectedStrategyRead = 'D';
+                readDefectBtn.className = 'w-full text-white h-fit px-1.5 sm:px-3 py-2 bg-[#0A293A] border-2 border-[#22D3EE] rounded-xl font-bold text-[10px] sm:text-[11px] transition-all cursor-pointer text-center truncate';
+                readCoopBtn.className = 'w-full text-[#94A3B8] h-fit px-1.5 sm:px-3 py-2 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-[#1A8BA2] transition-all font-semibold text-[10px] sm:text-[11px] cursor-pointer text-center truncate';
+            });
+
+            // Signal Selection
+            signalTrustBtn.addEventListener('click', function () {
+                selectedSignal = 'TRUST';
+                signalTrustBtn.className = 'w-full p-2.5 sm:p-3 bg-[#0A2720] border-2 border-emerald-400 rounded-xl transition-all font-semibold text-[12px] flex flex-col gap-1 justify-between text-left cursor-pointer min-h-[110px]';
+                signalGuardedBtn.className = 'w-full p-2.5 sm:p-3 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-amber-300 transition-all font-semibold text-[12px] flex flex-col gap-1 justify-between text-left cursor-pointer min-h-[110px]';
+                signalPressureBtn.className = 'w-full p-2.5 sm:p-3 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-amber-300 transition-all font-semibold text-[12px] flex flex-col gap-1 justify-between text-left cursor-pointer min-h-[110px]';
+            });
+
+            signalGuardedBtn.addEventListener('click', function () {
+                selectedSignal = 'GUARDED';
+                signalGuardedBtn.className = 'w-full p-2.5 sm:p-3 bg-[#082F43] border-2 border-[#1A8BA2] rounded-xl transition-all font-semibold text-[12px] flex flex-col gap-1 justify-between text-left cursor-pointer min-h-[110px]';
+                signalTrustBtn.className = 'w-full p-2.5 sm:p-3 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-amber-300 transition-all font-semibold text-[12px] flex flex-col gap-1 justify-between text-left cursor-pointer min-h-[110px]';
+                signalPressureBtn.className = 'w-full p-2.5 sm:p-3 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-amber-300 transition-all font-semibold text-[12px] flex flex-col gap-1 justify-between text-left cursor-pointer min-h-[110px]';
+            });
+
+            signalPressureBtn.addEventListener('click', function () {
+                selectedSignal = 'PRESSURE';
+                signalPressureBtn.className = 'w-full p-2.5 sm:p-3 bg-[#2D0D1E] border-2 border-rose-400 rounded-xl transition-all font-semibold text-[12px] flex flex-col gap-1 justify-between text-left cursor-pointer min-h-[110px]';
+                signalTrustBtn.className = 'w-full p-2.5 sm:p-3 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-amber-300 transition-all font-semibold text-[12px] flex flex-col gap-1 justify-between text-left cursor-pointer min-h-[110px]';
+                signalGuardedBtn.className = 'w-full p-2.5 sm:p-3 bg-[#082F43] border border-[#1A8BA2] rounded-xl transition-all font-semibold text-[12px] flex flex-col gap-1 justify-between text-left cursor-pointer min-h-[110px]';
+            });
+
+            // Floating Toast Helper
+            function showToast(id, type, htmlContent) {
+                const container = document.getElementById('toastContainer');
+                if (!container) return;
+                const existing = document.getElementById(id);
+                if (existing) existing.remove();
+
+                const toast = document.createElement('div');
+                toast.id = id;
+                toast.className = 'pointer-events-auto bg-[#082335] border border-[#095D74] rounded-xl p-3 shadow-2xl flex items-center justify-between gap-3 text-xs sm:text-sm text-cyan-200 font-medium transition-all duration-300';
+                if (type === 'insurance') {
+                    toast.className = 'pointer-events-auto bg-[#082F43] border border-[#1A8BA2] rounded-xl p-3 shadow-2xl flex items-center justify-between gap-3 text-xs sm:text-sm text-cyan-100 font-medium transition-all duration-300';
+                } else if (type === 'double') {
+                    toast.className = 'pointer-events-auto bg-[#0D1C2E] border border-amber-500/60 rounded-xl p-3 shadow-2xl flex items-center justify-between gap-3 text-xs sm:text-sm text-amber-200 font-medium transition-all duration-300';
+                }
+
+                toast.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        ${htmlContent}
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white cursor-pointer ml-2 text-sm">✕</button>
+                `;
+                container.appendChild(toast);
+            }
+
+            let scanUsed = false;
+            let insuranceUsed = false;
+            let doubleUsed = false;
+
+            // Powerups
+            scanPowerupBtn.addEventListener('click', function () {
+                if (scanUsed) return;
+                scanUsed = true;
+                const badge = document.getElementById('scanCountBadge');
+                if (badge) badge.textContent = '0';
+
+                const nextMove = getBotMove(youHistory, currentRound, botHistory);
+                scanStatusDesc.innerHTML = `<span class="text-cyan-300 font-bold">PEEK: ${nextMove === 'C' ? 'COOPERATE' : 'DEFECT'}</span>`;
+                scanPowerupBtn.classList.add('border-cyan-300', 'bg-[#0E3547]');
+
+                const moveText = nextMove === 'C' ? 'COOPERATE' : 'DEFECT';
+                showToast(
+                    'toast-scan',
+                    'scan',
+                    `<svg class="lucide lucide-eye h-4 w-4 shrink-0 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <span><strong class="font-bold">SCAN:</strong> opponent's next move is <strong>${moveText}.</strong></span>`
+                );
+            });
+
+            insurancePowerupBtn.addEventListener('click', function () {
+                if (insuranceUsed) return;
+                insuranceUsed = true;
+                activeInsurance = true;
+                const badge = document.getElementById('insuranceCountBadge');
+                if (badge) badge.textContent = '0';
+
+                insurancePowerupBtn.classList.add('border-cyan-200', 'bg-[#0B415C]');
+                showToast(
+                    'toast-insurance',
+                    'insurance',
+                    `<svg class="lucide lucide-shield h-4 w-4 shrink-0 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+                    <span><strong class="font-bold">INSURANCE armed</strong> — protected against this round's sucker payoff.</span>`
+                );
+            });
+
+            doublePowerupBtn.addEventListener('click', function () {
+                if (doubleUsed) return;
+                doubleUsed = true;
+                active2x = true;
+                const badge = document.getElementById('doubleCountBadge');
+                if (badge) badge.textContent = '0';
+
+                doublePowerupBtn.classList.add('border-amber-400', 'bg-[#182C45]');
+                showToast(
+                    'toast-double',
+                    'double',
+                    `<svg class="lucide lucide-trending-up h-4 w-4 shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+                    <span><strong class="font-bold">DOUBLE DOWN armed</strong> — your points this round are doubled.</span>`
+                );
+            });
+
+            powerup2xBtn.addEventListener('click', function () {
+                if (coins >= 40 && !active2x) {
+                    coins -= 40;
+                    active2x = true;
+                    coinsCountText.textContent = coins;
+                    powerup2xBtn.classList.add('border-amber-400', 'bg-amber-400/20');
+                }
+            });
+
+            powerupFireBtn.addEventListener('click', function () {
+                if (coins >= 35 && !activeFire) {
+                    coins -= 35;
+                    activeFire = true;
+                    coinsCountText.textContent = coins;
+                    powerupFireBtn.classList.add('border-amber-400', 'bg-amber-400/20');
+                }
+            });
+
+            // Execute Move
+            moveCooperateBtn.addEventListener('click', () => playRound('C'));
+            moveDefectBtn.addEventListener('click', () => playRound('D'));
+
+            function playRound(youMove) {
+                if (currentRound > maxRounds) return;
+
+                const botMove = getBotMove(youHistory, currentRound);
+
+                let youPayoff = 0;
+                let botPayoff = 0;
+
+                if (youMove === 'C' && botMove === 'C') {
+                    youPayoff = 3; botPayoff = 3;
+                    highlightMatrix(cellCC);
+                } else if (youMove === 'C' && botMove === 'D') {
+                    youPayoff = 0; botPayoff = 5;
+                    highlightMatrix(cellCD);
+                    if (activeInsurance) youPayoff = 1;
+                } else if (youMove === 'D' && botMove === 'C') {
+                    youPayoff = 5; botPayoff = 0;
+                    highlightMatrix(cellDC);
+                } else if (youMove === 'D' && botMove === 'D') {
+                    youPayoff = 1; botPayoff = 1;
+                    highlightMatrix(cellDD);
+                }
+
+                if (selectedSignal === 'TRUST') {
+                    if (youMove === 'C' && botMove === 'C') youPayoff += 1;
+                    if (youMove === 'D') youPayoff -= 1;
+                } else if (selectedSignal === 'GUARDED') {
+                    if (youMove === 'C' && botMove === 'D') {
+                        youPayoff += 1;
+                        saves++;
+                    }
+                } else if (selectedSignal === 'PRESSURE') {
+                    if (youMove === 'D' && botMove === 'C') youPayoff += 2;
+                    if (youMove === 'D' && botMove === 'D') youPayoff -= 1;
+                }
+
+                if (active2x) {
+                    youPayoff *= 2;
+                    active2x = false;
+                    powerup2xBtn.classList.remove('border-amber-400', 'bg-amber-400/20');
+                    doublePowerupBtn.classList.remove('border-amber-400');
+                }
+                if (activeFire) {
+                    youPayoff += 2;
+                    activeFire = false;
+                    powerupFireBtn.classList.remove('border-amber-400', 'bg-amber-400/20');
+                }
+                activeInsurance = false;
+                insurancePowerupBtn.classList.remove('border-cyan-300');
+
+                if (selectedStrategyRead) {
+                    readAttempts++;
+                    if (selectedStrategyRead === botMove) {
+                        readHits++;
+                        intelPoints += 10;
+                        youPayoff += 1;
+                    }
+                    selectedStrategyRead = null;
+                    readCoopBtn.className = 'w-full text-[#94A3B8] h-fit px-1.5 sm:px-3 py-2 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-[#1A8BA2] transition-all font-semibold text-[10px] sm:text-[11px] cursor-pointer text-center truncate';
+                    readDefectBtn.className = 'w-full text-[#94A3B8] h-fit px-1.5 sm:px-3 py-2 bg-[#0D1C2E] border border-slate-700 rounded-xl hover:border-[#1A8BA2] transition-all font-semibold text-[10px] sm:text-[11px] cursor-pointer text-center truncate';
+                }
+
+                youTotalScore += youPayoff;
+                botTotalScore += botPayoff;
+
+                youHistory.push(youMove);
+                botHistory.push(botMove);
+                scoreHistory.push({ round: currentRound, you: youTotalScore, bot: botTotalScore });
+
+                scanStatusDesc.textContent = "Peek the bot's next move before you commit.";
+                scanPowerupBtn.classList.remove('border-cyan-300');
+
+                updateTimeline(currentRound - 1, youMove, botMove);
+                updateUI(youPayoff, botPayoff);
+
+                if (currentRound < maxRounds) {
+                    currentRound++;
+                    updateRoundIndicators();
+                } else {
+                    finishGame();
+                }
+            }
+
+            function highlightMatrix(cell) {
+                [cellCC, cellCD, cellDC, cellDD].forEach(c => {
+                    c.classList.remove('ring-2', 'ring-[#34D399]', 'scale-105');
+                });
+                if (cell) {
+                    cell.classList.add('ring-2', 'ring-[#34D399]', 'scale-105');
+                }
+            }
+
+            function updateTimeline(idx, youMove, botMove) {
+                if (idx >= 0 && idx < 10) {
+                    const youCell = timelineYouRow[idx];
+                    const botCell = timelineBotRow[idx];
+
+                    youCell.textContent = youMove;
+                    youCell.className = `h-6 rounded-lg border flex items-center justify-center text-[10px] font-mono font-bold ${youMove === 'C' ? 'bg-[#063130] border-[#065C58] text-[#34D399]' : 'bg-[#3E1224] border-[#701E3C] text-[#FB7185]'}`;
+
+                    botCell.textContent = botMove;
+                    botCell.className = `h-6 rounded-lg border flex items-center justify-center text-[10px] font-mono font-bold ${botMove === 'C' ? 'bg-[#063130] border-[#065C58] text-[#34D399]' : 'bg-[#3E1224] border-[#701E3C] text-[#FB7185]'}`;
+                }
+            }
+
+            function updateRoundIndicators() {
+                roundProgressText.textContent = `${currentRound}/${maxRounds}`;
+                for (let i = 0; i < roundIndicatorLines.length; i++) {
+                    if (i < currentRound) {
+                        roundIndicatorLines[i].className = 'h-1.5 rounded-full flex-1 bg-[#80DAFA] transition-all';
+                    } else {
+                        roundIndicatorLines[i].className = 'h-1.5 rounded-full flex-1 bg-white/10 transition-all';
+                    }
+                }
+            }
+
+            function updateUI(youPayoff, botPayoff) {
+                totalScoreText.textContent = youTotalScore;
+                youRoundScoreText.textContent = youPayoff !== undefined ? youPayoff : 0;
+                botRoundScoreText.textContent = botPayoff !== undefined ? botPayoff : 0;
+
+                if (youTotalScore > botTotalScore) {
+                    matchStatusText.textContent = 'WINNING';
+                    matchStatusText.className = 'text-lg sm:text-xl font-bold text-[#34D399]';
+                } else if (youTotalScore < botTotalScore) {
+                    matchStatusText.textContent = 'TRAILING';
+                    matchStatusText.className = 'text-lg sm:text-xl font-bold text-[#FB7185]';
+                } else {
+                    matchStatusText.textContent = 'EVEN';
+                    matchStatusText.className = 'text-lg sm:text-xl font-bold text-[#8C9AAF]';
+                }
+
+                const coopCount = youHistory.filter(m => m === 'C').length;
+                const coopRate = Math.round((coopCount / (youHistory.length || 1)) * 100);
+                cooperationRateBar.style.width = `${coopRate}%`;
+                cooperationRateText.textContent = `${coopRate}%`;
+
+                if (youHistory.length >= 2) {
+                    if (coopRate >= 80) {
+                        psyProfileTitle.textContent = 'Pure Altruist';
+                        psyProfileDesc.textContent = `High cooperation (${coopRate}%) promotes long-term joint maximums.`;
+                    } else if (coopRate <= 20) {
+                        psyProfileTitle.textContent = 'Ruthless Defector';
+                        psyProfileDesc.textContent = `Low cooperation (${coopRate}%) maximizes immediate payoff at cost of trust.`;
+                    } else {
+                        psyProfileTitle.textContent = 'Adaptive Strategist';
+                        psyProfileDesc.textContent = `Balanced play (${coopRate}% C) testing reciprocity.`;
+                    }
+                }
+
+                const hitRate = readAttempts > 0 ? Math.round((readHits / readAttempts) * 100) : 0;
+                readDeskCountText.textContent = `${readHits}/${readAttempts} reads`;
+                readDeskHitRateText.textContent = `${hitRate}%`;
+                readDeskIntelPtsText.textContent = `+${intelPoints}`;
+                readDeskSavesText.textContent = saves;
+
+                const sharpshooterPct = Math.min(100, Math.round((hitRate / 80) * 100));
+                if (questProgressBar) questProgressBar.style.width = `${sharpshooterPct}%`;
+                if (questProgressText) questProgressText.textContent = `${Math.min(5, Math.floor(youHistory.length / 2))}/5`;
+
+                const rivalDiff = 105 - youTotalScore;
+                if (rivalDiff > 0) {
+                    rivalBehindText.textContent = `${rivalDiff} behind`;
+                    if (rivalProgressBar) rivalProgressBar.style.width = `${Math.min(100, (youTotalScore / 105) * 100)}%`;
+                } else {
+                    rivalBehindText.textContent = `Pace beat!`;
+                    if (rivalProgressBar) rivalProgressBar.style.width = `100%`;
+                }
+
+                momentumBar.style.width = `${(youHistory.length / maxRounds) * 100}%`;
+
+                if (youHistory.length > 0 && chartPlaceholderText) {
+                    chartPlaceholderText.style.display = 'none';
+                }
+
+                drawChart();
+            }
+
+            function drawChart() {
+                if (!canvas || !ctx) return;
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.scale(dpr, dpr);
+
+                const width = rect.width;
+                const height = rect.height;
+
+                ctx.clearRect(0, 0, width, height);
+
+                const paddingLeft = 32;
+                const paddingRight = 16;
+                const paddingTop = 16;
+                const paddingBottom = 26;
+
+                const chartWidth = width - paddingLeft - paddingRight;
+                const chartHeight = height - paddingTop - paddingBottom;
+
+                let currentMax = 12;
+                scoreHistory.forEach(s => {
+                    if (s.you > currentMax) currentMax = s.you;
+                    if (s.bot > currentMax) currentMax = s.bot;
+                });
+                const stepCount = 4;
+                const niceMax = Math.ceil(currentMax / stepCount) * stepCount;
+
+                ctx.font = '500 10px Inter, sans-serif';
+                ctx.fillStyle = '#64748B';
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+
+                for (let i = 0; i <= stepCount; i++) {
+                    const val = Math.round((niceMax / stepCount) * (stepCount - i));
+                    const y = paddingTop + (i / stepCount) * chartHeight;
+
+                    ctx.fillText(val.toString(), paddingLeft - 8, y);
+
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#1E293B';
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([3, 3]);
+                    ctx.moveTo(paddingLeft, y);
+                    ctx.lineTo(width - paddingRight, y);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                const totalRounds = maxRounds || 10;
+
+                for (let r = 1; r <= totalRounds; r++) {
+                    const x = paddingLeft + ((r - 1) / (totalRounds - 1)) * chartWidth;
+                    const y = height - paddingBottom + 8;
+                    ctx.fillText(`R${r}`, x, y);
+                }
+
+                if (scoreHistory.length === 0) return;
+
+                const lastPoint = scoreHistory[scoreHistory.length - 1];
+                const lastX = paddingLeft + ((lastPoint.round - 1) / (totalRounds - 1)) * chartWidth;
+
+                ctx.beginPath();
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([2, 2]);
+                ctx.moveTo(lastX, paddingTop);
+                ctx.lineTo(lastX, height - paddingBottom);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                const pointsYou = scoreHistory.map(s => ({
+                    x: paddingLeft + ((s.round - 1) / (totalRounds - 1)) * chartWidth,
+                    y: paddingTop + (1 - s.you / niceMax) * chartHeight
+                }));
+
+                const pointsBot = scoreHistory.map(s => ({
+                    x: paddingLeft + ((s.round - 1) / (totalRounds - 1)) * chartWidth,
+                    y: paddingTop + (1 - s.bot / niceMax) * chartHeight
+                }));
+
+                ctx.beginPath();
+                ctx.strokeStyle = '#34D399';
+                ctx.lineWidth = 2.5;
+                pointsYou.forEach((p, idx) => {
+                    if (idx === 0) ctx.moveTo(p.x, p.y);
+                    else ctx.lineTo(p.x, p.y);
+                });
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.strokeStyle = '#FB7185';
+                ctx.lineWidth = 2.5;
+                pointsBot.forEach((p, idx) => {
+                    if (idx === 0) ctx.moveTo(p.x, p.y);
+                    else ctx.lineTo(p.x, p.y);
+                });
+                ctx.stroke();
+
+                pointsYou.forEach(p => {
+                    ctx.fillStyle = '#34D399';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#0B1123';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                });
+
+                pointsBot.forEach(p => {
+                    ctx.fillStyle = '#FB7185';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#0B1123';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                });
+            }
+
+            window.addEventListener('resize', drawChart);
+
+            function finishGame() {
+                const coopCount = youHistory.filter(m => m === 'C').length;
+                const coopRate = Math.round((coopCount / youHistory.length) * 100);
+                const hitRate = readAttempts > 0 ? Math.round((readHits / readAttempts) * 100) : 0;
+
+                document.getElementById('summaryHeadline').textContent = `You scored ${youTotalScore} pts vs THE ORACLE's ${botTotalScore} pts!`;
+                document.getElementById('finalYouScore').textContent = youTotalScore;
+                document.getElementById('finalBotScore').textContent = botTotalScore;
+                document.getElementById('finalCoopRate').textContent = `${coopRate}%`;
+                document.getElementById('finalReadAcc').textContent = `${hitRate}%`;
+
+                gameSummaryModal.classList.remove('hidden');
+            }
+
+            restartGameBtn.addEventListener('click', function () {
+                currentRound = 1;
+                youTotalScore = 0;
+                botTotalScore = 0;
+                coins = 40;
+                youHistory.length = 0;
+                botHistory.length = 0;
+                scoreHistory.length = 0;
+                if (chartPlaceholderText) chartPlaceholderText.style.display = 'flex';
+
+                readAttempts = 0;
+                readHits = 0;
+                intelPoints = 0;
+                saves = 0;
+
+                coinsCountText.textContent = coins;
+                gameSummaryModal.classList.add('hidden');
+
+                for (let i = 0; i < 10; i++) {
+                    timelineYouRow[i].textContent = '';
+                    timelineYouRow[i].className = 'h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold';
+                    timelineBotRow[i].textContent = '';
+                    timelineBotRow[i].className = 'h-6 rounded-lg bg-[#131E2F]/60 border border-slate-800/40 flex items-center justify-center text-[10px] font-mono font-bold';
+                }
+
+                if (chartPlaceholderText) chartPlaceholderText.style.display = 'flex';
+
+                updateRoundIndicators();
+                updateUI(0, 0);
+            });
+
+            updateRoundIndicators();
+            updateUI(0, 0);
+        })();
+    </script>
+</body>
+
+</html>
