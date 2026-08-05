@@ -1,807 +1,816 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Falcon Valley</title>
     <link rel="stylesheet" href="./src/output.css">
     <link rel="stylesheet" href="./node_modules/swiper/swiper-bundle.min.css">
-    <style>
-        .mySwiper {
-            position: relative !important;
-            padding-left: 50px !important;
-            padding-right: 50px !important;
-            padding-top: 10px !important;
-            padding-bottom: 20px !important;
-        }
-
-        .swiper-slide {
-            background: transparent !important;
-            height: auto !important;
-        }
-
-        .swiper-button-next::after,
-        .swiper-button-prev::after {
-            display: none !important;
-        }
-
-        .swiper-button-next,
-        .swiper-button-prev {
-            background-color: #ffffff !important;
-            color: #000000 !important;
-            width: 42px !important;
-            height: 42px !important;
-            border-radius: 50% !important;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            margin-top: -30px !important;
-            transition: transform 0.2s ease !important;
-        }
-
-        .swiper-button-prev {
-            left: 0px !important;
-        }
-
-        .swiper-button-next {
-            right: 0px !important;
-        }
-
-        .swiper-button-next:hover,
-        .swiper-button-prev:hover {
-            transform: scale(1.08) !important;
-        }
-
-        .swiper-button-disabled {
-            opacity: 0.3 !important;
-            cursor: not-allowed !important;
-        }
-
-        .faq-details[open] .faq-answer {
-            grid-template-rows: 1fr;
-            padding-top: 1rem;
-            padding-bottom: 0.5rem;
-        }
-
-        .faq-details[open] .faq-plus {
-            transform: rotate(45deg);
-        }
-
-        .faq-details[open] .faq-arrow {
-            transform: rotate(180deg);
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css">
 </head>
 
-<body class="bg-[#F8F6F0]">
+<body class="bg-[#F8F6F0] text-[#0F1419] font-sans antialiased min-h-screen flex flex-col selection:bg-[#E0A96D] selection:text-white">
+
     <!-- header -->
-    <header class="flex flex-row justify-between items-center p-4 gap-3 w-full max-w-[1300px] m-auto">
-        <div class="flex flex-row justify-center items-center gap-2">
-            <span class="text-[#0F1419]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-circle-help h-6 w-6">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                    <path d="M12 17h.01"></path>
-                </svg>
-            </span>
-            <div class="flex flex-col justify-center items-center gap-1 text-[#0F1419] font-bold">
-                <p class="tracking-wide text-[14px] uppercase">F A L C O N</p>
-                <p class="tracking-wide text-[11px] uppercase">VALLEY</p>
-            </div>
-        </div>
-
-        <nav class="flex justify-center items-center">
-            <ul class="flex flex-row gap-4 justify-center items-center font-semibold text-[#0F1419] text-[13px]">
-                <li><a href="">Solution</a></li>
-                <li><a href="">About</a></li>
-                <li><a href="">Our Capabilities</a></li>
-                <li><a href="">Market</a></li>
-                <li><a href="">Blog</a></li>
-            </ul>
-        </nav>
-        <div class="flex flex-row justify-center items-center gap-2">
-            <button
-                class="text-center rounded rounded-xl bg-[#0C131D] font-semibold text-[#F8F6F0] text-[12px] w-[120px] h-[40px]">Request
-                a Demo</button>
-
-            <select name="language" id="language"
-                class="text-center rounded rounded-xl font-semibold border border-[#0C131D]/20 text-black text-[12px] w-[50px] h-[40px] p-2">
-                <option value="en">En</option>
-                <option value="fa">Fa</option>
-            </select>
-        </div>
-    </header>
-    <!-- end make navbar -->
-    <!-- start banner -->
-    <div class="flex flex-row justify-center items-center gap-3 p-3 w-full max-w-[1300px] h-[550px] m-auto mt-6">
-        <!-- text -->
-        <div class="w-1/2 flex flex-col text-left justify-center gap-4 h-full ">
-            <p class="font-bold text-[18px] text-[#800020] ">About Us</p>
-            <h1 class="font-bold text-[#0F1419] text-[40px]">Falcon Valley</h1>
-            <p class="text-[#5C646D] text-[18px]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium
-                quis cumque earum optio, libero dolore distinctio cum pariatur commodi nisi doloribus amet enim ex
-                obcaecati rem eum esse aliquid eveniet.</p>
-        </div>
-        <!-- pic -->
-        <div class="w-1/2 h-full bg-cover bg-center bg-no-repeat" style="background-image: url('./images/image1.png');">
-        </div>
-    </div>
-    <!-- end make banner -->
-    <!-- start Our Core Capabilities -->
-    <div class="max-w-[1300px] m-auto bg-[#0B131E] p-6 rounded-2xl mt-6">
-        <h2 class="font-serif text-[26px] text-white text-center mb-6 tracking-wide">Our Core Capabilities</h2>
-
-        <!-- 6 Columns Container -->
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 w-full">
-
-            <!-- Card 1 -->
-            <div
-                class="flex flex-col items-center justify-start p-4 border border-[#1E293B] bg-[#0E1726]/50 rounded-xl text-center">
-                <div class="my-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
-                        stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M16 52h32M20 46h24" />
-                        <path d="M22 46l3-18h14l3 18" />
-                        <path d="M23 34h18" />
-                        <path d="M20 28h24v-6l-4-4H24l-4 4v6z" />
-                        <path d="M32 10v4M26 13l2 3M38 13l-2 3" />
-                    </svg>
-                </div>
-                <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Digital<br>Strategy</h3>
-                <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
-                    <li>First Text</li>
-                    <li>Second Text</li>
-                    <li>Third Text</li>
-                    <li>Fourth Text</li>
-                </ul>
-            </div>
-
-            <!-- Card 2 -->
-            <div
-                class="flex flex-col items-center justify-start p-4 border border-[#1E293B] bg-[#0E1726]/50 rounded-xl text-center">
-                <div class="my-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
-                        stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M32 8l18 8v16c0 12-8 20-18 24C22 52 14 44 14 32V16l18-8z" />
-                        <circle cx="32" cy="30" r="7" />
-                        <circle cx="32" cy="30" r="2" fill="#E0A96D" />
-                        <path d="M32 17v3M32 40v3M19 30h3M42 30h3" />
-                    </svg>
-                </div>
-                <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Data &<br>Analytics</h3>
-                <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
-                    <li>First Text</li>
-                    <li>Second Text</li>
-                    <li>Third Text</li>
-                    <li>Fourth Text</li>
-                </ul>
-            </div>
-
-            <!-- Card 3 -->
-            <div
-                class="flex flex-col items-center justify-start p-4 border border-[#1E293B] bg-[#0E1726]/50 rounded-xl text-center">
-                <div class="my-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
-                        stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M16 14c-3 0-5 2-5 5s2 5 5 5h32c3 0 5-2 5-5s-2-5-5-5H16z" />
-                        <path d="M16 40c-3 0-5 2-5 5s2 5 5 5h32c3 0 5-2 5-5s-2-5-5-5H16z" />
-                        <path d="M14 19v26M50 19v26" />
-                        <path d="M22 28h12M22 34h8" />
-                        <rect x="38" y="27" width="7" height="8" rx="1" />
-                    </svg>
-                </div>
-                <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Design &<br>Experience</h3>
-                <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
-                    <li>First Text</li>
-                    <li>Second Text</li>
-                    <li>Third Text</li>
-                    <li>Fourth Text</li>
-                </ul>
-            </div>
-
-            <!-- Card 4 -->
-            <div
-                class="flex flex-col items-center justify-start p-4 border border-[#1E293B] bg-[#0E1726]/50 rounded-xl text-center">
-                <div class="my-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
-                        stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 10h24c6 0 10 4 10 10v24c0 6-4 10-10 10H20c-6 0-10-4-10-10V20c0-6 4-10 10-10z" />
-                        <path d="M25 24l-6 8 6 8" />
-                        <path d="M39 24l6 8-6 8" />
-                        <path d="M34 22l-4 20" />
-                    </svg>
-                </div>
-                <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Development<br>& Integration</h3>
-                <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
-                    <li>First Text</li>
-                    <li>Second Text</li>
-                    <li>Third Text</li>
-                    <li>Fourth Text</li>
-                </ul>
-            </div>
-
-            <!-- Card 5 -->
-            <div
-                class="flex flex-col items-center justify-start p-4 border border-[#1E293B] bg-[#0E1726]/50 rounded-xl text-center">
-                <div class="my-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
-                        stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M32 8l18 10v20L32 48 14 38V18L32 8z" />
-                        <path d="M32 17l10 6v12l-10 6-10-6V23l10-6z" />
-                        <circle cx="32" cy="29" r="4" />
-                        <path d="M24 54h16M32 48v6" />
-                    </svg>
-                </div>
-                <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Marketing<br>& Growth</h3>
-                <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
-                    <li>First Text</li>
-                    <li>Second Text</li>
-                    <li>Third Text</li>
-                    <li>Fourth Text</li>
-                </ul>
-            </div>
-
-            <!-- Card 6 -->
-            <div
-                class="flex flex-col items-center justify-start p-4 border border-[#1E293B] bg-[#0E1726]/50 rounded-xl text-center">
-                <div class="my-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
-                        stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 22h8l4-6h12l4 6h8c3 0 5 2 5 5v20c0 3-2 5-5 5H14c-3 0-5-2-5-5V27c0-3 2-5 5-5z" />
-                        <circle cx="32" cy="34" r="9" />
-                        <circle cx="32" cy="34" r="4" />
-                        <circle cx="44" cy="27" r="1.5" fill="#E0A96D" />
-                    </svg>
-                </div>
-                <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Support &<br>Services</h3>
-                <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
-                    <li>First Text</li>
-                    <li>Second Text</li>
-                    <li>Third Text</li>
-                    <li>Fourth Text</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- end make Our Core Capabilities -->
-    <!-- Trust & Reliability -->
-    <div class="flex flex-col items-center justify-center max-w-[1300px] w-full mx-auto py-10 px-4 mt-6">
-
-        <!-- Header -->
-        <div class="flex flex-col gap-2 w-full text-center mb-12">
-            <h2 class="text-[28px] text-[#0C131D] font-bold font-serif">Trust & Reliability</h2>
-            <p class="text-[14px] font-medium text-[#4A5568] max-w-[650px] mx-auto leading-relaxed">
-                We are committed to the highest standards of security,<br class="hidden sm:block">
-                transparency, and quality in everything we do.
-            </p>
-        </div>
-
-        <!-- Main Content -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 w-full items-center">
-
-            <!-- Left Side-->
-            <div class="flex flex-row items-center justify-center gap-6 lg:pr-10 lg:border-r border-slate-200">
-                <img src="./images/image2.png" alt="Trust Pyramid" class="w-[180px] sm:w-[210px] h-auto object-contain">
-
-                <div class="flex flex-col justify-between gap-6 text-left py-2">
-                    <div>
-                        <h4 class="font-bold text-[#0C131D] text-[14px]">Security</h4>
-                        <p class="text-[11px] text-[#64748B] mt-0.5">Advanced data protection<br>and privacy</p>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-[#0C131D] text-[14px]">Transparency</h4>
-                        <p class="text-[11px] text-[#64748B] mt-0.5">Clear communication<br>and honest reporting</p>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-[#0C131D] text-[14px]">Quality</h4>
-                        <p class="text-[11px] text-[#64748B] mt-0.5">Commitment to excellence<br>in every project</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Side -->
-            <div class="flex flex-col items-center justify-center gap-6">
-                <h3 class="text-[22px] font-serif font-bold text-[#0C131D]">Trust Score</h3>
-
-                <div class="flex flex-row items-center gap-8 sm:gap-10">
-                    <div class="relative w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center">
-                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-
-                            <path class="text-[#D3A075]" stroke-width="3" stroke="currentColor" fill="none"
-                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-
-                            <path class="text-[#0C131D]" stroke-width="3.5" stroke-dasharray="78, 100"
-                                stroke-linecap="round" stroke="currentColor" fill="none"
-                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                        </svg>
-
-                        <div class="absolute flex flex-col items-center justify-center text-center">
-                            <span class="text-3xl font-bold text-[#0C131D] leading-none">78</span>
-                            <span class="text-[11px] text-[#64748B] font-semibold mt-1">/100</span>
-                        </div>
-                    </div>
-                    <!-- Right Texts -->
-                    <div class="flex flex-col gap-3.5 text-left">
-
-                        <div class="flex flex-row items-center gap-3 max-w-[200px]">
-
-                            <div class="w-[70px] relative h-[5px] bg-[#A27246]/40 rounded-full mt-2.5 overflow-hidden">
-                                <div class="w-full bg-[#A27246] absolute left-0 rounded-full h-full transition-all"
-                                    style="width: 80%;"></div>
-                            </div>
-
-                            <span class="text-[13px] font-medium text-[#0C131D]">Security</span>
-                        </div>
-
-
-                        <div class="flex items-center gap-3">
-                            <div class="w-[70px] relative h-[5px] bg-[#A27246]/40 rounded-full mt-2.5 overflow-hidden">
-                                <div class="w-full bg-[#A27246] absolute left-0 rounded-full h-full transition-all"
-                                    style="width: 80%;"></div>
-                            </div>
-                            <span class="text-[13px] font-medium text-[#0C131D]">Transparency</span>
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <div class="w-[70px] relative h-[5px] bg-[#A27246]/40 rounded-full mt-2.5 overflow-hidden">
-                                <div class="w-full bg-[#A27246] absolute left-0 rounded-full h-full transition-all"
-                                    style="width: 80%;"></div>
-                            </div>
-                            <span class="text-[13px] font-medium text-[#0C131D]">Quality</span>
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <div class="w-[70px] relative h-[5px] bg-[#A27246]/40 rounded-full mt-2.5 overflow-hidden">
-                                <div class="w-full bg-[#A27246] absolute left-0 rounded-full h-full transition-all"
-                                    style="width: 80%;"></div>
-                            </div>
-                            <span class="text-[13px] font-medium text-[#0C131D]">Reliability</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- end Trust & Reliability -->
-    <!-- start Markets & Industries -->
-    <div class="flex flex-col justify-center items-center gap-3 max-w-[1300px] w-full mx-auto mt-6">
-        <div class="flex flex-col justify-center items-center gap-3 w-full h-fit">
-            <h1 class="font-bold text-[28px] text-[#0C131D] font-serif">Markets & Industries</h1>
-            <p class="font-semibold text-[14px] text-[#0C131D]/90 leading-relaxed">We deliver innovative solutions
-                across a wide range of industries.</p>
-        </div>
-
-        <!-- Swiper -->
-        <div class="swiper mySwiper w-full h-[350px]">
-            <div class="swiper-wrapper">
-                <!-- slide 1 -->
-                <div class="swiper-slide flex flex-col items-center gap-3">
-                    <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
-                        style="background-image: url('./images/image4.png');">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
-                            <span class="z-10 text-white  text-[18px] font-bold">
-                                Retail
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex justify-center p-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
-                            stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon
-                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                            </polygon>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- slide 2 -->
-                <div class="swiper-slide flex flex-col items-center gap-3">
-                    <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
-                        style="background-image: url('./images/image5.png');">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
-                            <span class="z-10 text-white text-[18px] font-bold">
-                                Retail
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex justify-center p-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
-                            stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon
-                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                            </polygon>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- slide 3 -->
-                <div class="swiper-slide flex flex-col items-center gap-3">
-                    <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
-                        style="background-image: url('./images/image6.png');">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
-                            <span class="z-10 text-white text-[18px] font-bold">
-                                Retail
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex justify-center p-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
-                            stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon
-                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                            </polygon>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- slide 4 -->
-                <div class="swiper-slide flex flex-col items-center gap-3">
-                    <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
-                        style="background-image: url('./images/image4.png');">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
-                            <span class="z-10 text-white text-[18px] font-bold">
-                                Retail
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex justify-center p-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
-                            stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon
-                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                            </polygon>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- slide 5 -->
-                <div class="swiper-slide flex flex-col items-center gap-3">
-                    <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
-                        style="background-image: url('./images/image5.png');">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
-                            <span class="z-10 text-white text-[18px] font-bold">
-                                Retail
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex justify-center p-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
-                            stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon
-                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                            </polygon>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- slide 6 -->
-                <div class="swiper-slide flex flex-col items-center gap-3">
-                    <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
-                        style="background-image: url('./images/image6.png');">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
-                            <span class="z-10 text-white text-[18px] font-bold">
-                                Retail
-                            </span>
-                        </div>
-                    </div>
-                    <div class="flex justify-center p-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
-                            stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon
-                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                            </polygon>
-                        </svg>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="swiper-pagination" style="display: none;"></div>
-
-            <!-- left button -->
-            <div class="swiper-button-prev">
-                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" height="16" width="16">
-                    <path
-                        d="M4.2 7.3 L9.5 2.0 C9.7 1.8 10.0 1.8 10.2 2.0 C10.4 2.2 10.4 2.5 10.2 2.7 L5.4 7.5 L10.2 12.3 C10.4 12.5 10.4 12.8 10.2 13.0 C10.0 13.2 9.7 13.2 9.5 13.0 L4.2 7.7 C4.1 7.6 4.0 7.5 4.0 7.5 C4.0 7.5 4.1 7.4 4.2 7.3 Z"
-                        fill="#000000"></path>
-                </svg>
-            </div>
-            <!-- right button -->
-            <div class="swiper-button-next">
-                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" height="16" width="16">
-                    <path
-                        d="M11.8 7.3 L6.5 2.0 C6.3 1.8 6.0 1.8 5.8 2.0 C5.6 2.2 5.6 2.5 5.8 2.7 L10.6 7.5 L5.8 12.3 C5.6 12.5 5.6 12.8 5.8 13.0 C6.0 13.2 6.3 13.2 6.5 13.0 L11.8 7.7 C11.9 7.6 12.0 7.5 12.0 7.5 C12.0 7.5 11.9 7.4 11.8 7.3 Z"
-                        fill="#000000"></path>
-                </svg>
-            </div>
-        </div>
-
-        <!-- Swiper JS -->
-        <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
-
-        <!-- Initialize Swiper -->
-        <script>
-            var swiper = new Swiper('.mySwiper', {
-                slidesPerView: 2,
-                spaceBetween: 16,
-                pagination: {
-                    el: '.swiper-pagination',
-                    clickable: true,
-                },
-                navigation: {
-                    nextEl: '.swiper-button-next',
-                    prevEl: '.swiper-button-prev',
-                },
-                breakpoints: {
-                    640: {
-                        slidesPerView: 3,
-                        spaceBetween: 16,
-                    },
-                    768: {
-                        slidesPerView: 4,
-                        spaceBetween: 18,
-                    },
-                    1024: {
-                        slidesPerView: 5,
-                        spaceBetween: 20,
-                    },
-                },
-            });
-        </script>
-    </div>
-    <!-- end Markets & Industries -->
-    <!-- start Our Systems box -->
-    <div class="flex flex-col justify-center items-center gap-3 max-w-[1200px] w-full mx-auto mt-6">
-        <div class="flex flex-col justify-center items-center gap-3 w-full h-fit text-center mb-6">
-            <h1 class="font-bold text-[28px] text-[#0C131D] font-serif">Our Systems</h1>
-            <p class="font-semibold text-[16px] text-[#0C131D]/90 leading-relaxed">Integrated solutions designed to
-                streamline, <br> secure, and scale your operations.</p>
-        </div>
-        <!-- Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
-            <!-- Card 1 -->
-            <div
-                class="flex flex-col justify-center items-center gap-3 p-6 rounded-xl border border-slate-300 w-full text-center hover:border-[#E0A96D] transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none"
-                    stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="32" cy="14" r="4" />
-                    <circle cx="32" cy="14" r="1.5" fill="#E0A96D" />
-                    <circle cx="32" cy="27" r="6" />
-                    <path d="M20 44c0-7 5-11 12-11s12 4 12 11" />
-                    <path d="M14 36v8c0 2 2 4 4 4h4" />
-                    <path d="M50 36v8c0 2-2 4-4 4h-4" />
-                </svg>
-
-                <h3 class="font-bold text-[18px] text-[#0C131D] font-serif">Data & Analytics</h3>
-                <p class="font-medium text-[15px] text-[#0C131D]/80 leading-relaxed">
-                    Transforming data into <br> actionable insights
-                </p>
-            </div>
-
-            <!-- Card 2 -->
-            <div
-                class="flex flex-col justify-center items-center gap-3 p-3 rounded-xl border border-slate-300 w-full text-center hover:border-[#E0A96D] transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none"
-                    stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M32 10l18 8v14c0 12-8 20-18 24C22 52 14 44 14 32V18l18-8z" />
-                    <path d="M32 18l11 5v9c0 8-5 13-11 16-6-3-11-8-11-16v-9l11-5z" />
-                    <circle cx="32" cy="32" r="3.5" />
-                    <circle cx="32" cy="32" r="1.5" fill="#E0A96D" />
-                </svg>
-
-                <h3 class="font-bold text-[18px] text-[#0C131D] font-serif">Security & Compliance</h3>
-                <p class="font-medium text-[15px] text-[#0C131D]/80 leading-relaxed">
-                    Ensuring security and <br> reductory complance
-                </p>
-            </div>
-
-            <!-- Card 3 -->
-            <div
-                class="flex flex-col justify-center items-center gap-3 p-6 rounded-xl border border-slate-300 w-full text-center hover:border-[#E0A96D] transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none"
-                    stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M32 10l16 9v18l-16 9-16-9V19l16-9z" />
-                    <circle cx="32" cy="28" r="8" />
-                    <circle cx="32" cy="28" r="3" fill="#E0A96D" />
-                    <path d="M32 10v9M32 37v9M16 19l8 5M48 19l-8 5M16 37l8-5M48 37l-8-5" />
-                </svg>
-
-                <h3 class="font-bold text-[18px] text-[#0C131D] font-serif">Automation & Optimization</h3>
-                <p class="font-medium text-[15px] text-[#0C131D]/80 leading-relaxed">
-                    Streamlining operation <br> for maximum elfiency
-                </p>
-            </div>
-        </div>
-    </div>
-    <!-- end Our Systems box -->
-    <!--  -->
-    <!-- start frequently asked questions -->
-    <div class="w-full max-w-[1200px] mx-auto mt-6 px-0 dir-ltr">
-        <h2 class="text-[28px] font-serif text-center font-bold text-[#0C131D] mb-8">
-            Frequently Asked Questions
-        </h2>
-
-        <div class="w-full border border-gray-300 rounded-2xl overflow-hidden divide-y divide-gray-200 ">
-
-            <!-- Question 1 -->
-            <details class="faq-details group p-5 transition-colors duration-300 hover:bg-gray-50/60">
-                <summary class="flex items-center justify-between cursor-pointer list-none select-none pl-4">
-                    <div class="flex items-center gap-4">
-                        <span
-                            class="faq-plus inline-block text-xl font-bold text-gray-700 transition-transform duration-300 ease-in-out origin-center">
-                            +
-                        </span>
-                        <span class="font-medium text-gray-800 text-lg">
-                            What services does Falcon Valley offer?
-                        </span>
-                    </div>
-
-                    <svg class="faq-arrow w-5 h-5 text-gray-500 transition-transform duration-300 ease-in-out origin-center"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                </summary>
-
-                <div class="faq-answer grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
-                    <div class="overflow-hidden pl-11 text-gray-600 text-sm leading-relaxed pr-4">
-                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Natus incidunt in totam ea
-                        reprehenderit
-                        distinctio a commodi repudiandae dolor qui perspiciatis sapiente sed quisquam unde, quaerat
-                        voluptatibus repellat beatae praesentium.
-                    </div>
-                </div>
-            </details>
-
-            <!-- Question 2 -->
-            <details class="faq-details group p-5 transition-colors duration-300 hover:bg-gray-50/60">
-                <summary class="flex items-center justify-between cursor-pointer list-none select-none pl-4">
-                    <div class="flex items-center gap-4">
-                        <span
-                            class="faq-plus inline-block text-xl font-bold text-gray-700 transition-transform duration-300 ease-in-out origin-center">
-                            +
-                        </span>
-                        <span class="font-medium text-gray-800 text-lg">
-                            How long does a typical project take?
-                        </span>
-                    </div>
-                    <svg class="faq-arrow w-5 h-5 text-gray-500 transition-transform duration-300 ease-in-out origin-center"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                </summary>
-                <div class="faq-answer grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
-                    <div class="overflow-hidden pl-11 text-gray-600 text-sm leading-relaxed pr-4">
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Doloremque omnis nostrum molestiae
-                        blanditiis enim nulla officia ex ducimus facilis aperiam? Neque omnis atque perspiciatis tempore
-                        sit aliquam minima voluptatem quisquam?
-                    </div>
-                </div>
-            </details>
-
-            <!-- Question 3 -->
-            <details class="faq-details group p-5 transition-colors duration-300 hover:bg-gray-50/60">
-                <summary class="flex items-center justify-between cursor-pointer list-none select-none pl-4">
-                    <div class="flex items-center gap-4">
-                        <span
-                            class="faq-plus inline-block text-xl font-bold text-gray-700 transition-transform duration-300 ease-in-out origin-center">
-                            +
-                        </span>
-                        <span class="font-medium text-gray-800 text-lg">
-                            Can you customize solutions for our business?
-                        </span>
-                    </div>
-                    <svg class="faq-arrow w-5 h-5 text-gray-500 transition-transform duration-300 ease-in-out origin-center"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                </summary>
-                <div class="faq-answer grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
-                    <div class="overflow-hidden pl-11 text-gray-600 text-sm leading-relaxed pr-4">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsa vel, ducimus quo atque nobis ipsum
-                        necessitatibus, quam eum delectus, vero dolorem! Officiis inventore nisi labore veritatis illum,
-                        sint harum perferendis?
-                    </div>
-                </div>
-            </details>
-
-            <!-- Question 4 -->
-            <details class="faq-details group p-5 transition-colors duration-300 hover:bg-gray-50/60">
-                <summary class="flex items-center justify-between cursor-pointer list-none select-none pl-4">
-                    <div class="flex items-center gap-4">
-                        <span
-                            class="faq-plus inline-block text-xl font-bold text-gray-700 transition-transform duration-300 ease-in-out origin-center">
-                            +
-                        </span>
-                        <span class="font-medium text-gray-800 text-lg">
-                            Do you provide ongoing support?
-                        </span>
-                    </div>
-                    <svg class="faq-arrow w-5 h-5 text-gray-500 transition-transform duration-300 ease-in-out origin-center"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                </summary>
-                <div class="faq-answer grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
-                    <div class="overflow-hidden pl-11 text-gray-600 text-sm leading-relaxed pr-4">
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae odio sit officia quo veniam
-                        expedita, adipisci facere soluta in, aut accusamus saepe dolor aperiam harum vitae molestias
-                        animi laborum eum!
-                    </div>
-                </div>
-            </details>
-        </div>
-    </div>
-    <!-- end frequently asked questions -->
-    <!-- start Bottom Banner -->
-    <div class="max-w-[1300px] rounded-2xl m-auto mt-6 h-[200px]"
-        style="background: url('./images/bannerimage2.png') center center no-repeat; background-size: cover;">
-
-        <div
-            class="w-full h-full flex flex-col py-4 inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent gap-4 justify-center items-center">
-            <p class="font-bold text-white" style="font-size: 32px;">
-                Ready Elevate Your business?
-            </p>
-            <p class="text-white text-sm">Partner with Falcony Valley and turn your vision into reality.</p>
-            <button class="w-[200px] h-[40px] font-semibold text-center cursor-pointer rounded-xl mt-3"
-                style=" background-color: #e9ac6a;">Request a Demo</button>
-        </div>
-    </div>
-    <!-- end bottom banner -->
-    <!-- start footer -->
-    <footer class="max-w-[1400px] w-full mx-auto rounded-xl p-6" style="background: linear-gradient(180deg, #0b1520 0%, #060b11 100%);">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
-        
-        <!-- Part 1 -->
-        <div class="flex flex-col text-left gap-3 p-3 w-full mx-auto" style="max-width: 350px;">
-            <div class="flex flex-row justify-start items-center gap-2">
-                <span class="text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    <header class="relative lg:sticky lg:top-0 z-50 bg-[#F8F6F0] lg:bg-[#F8F6F0]/85 lg:backdrop-blur-md border-b border-[#0C131D]/5 lg:border-[#0C131D]/10 transition-all">
+        <div class="flex flex-row justify-between items-center px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 w-full max-w-[1280px] mx-auto gap-4">
+            
+            <!-- logo -->
+            <a href="#" class="flex flex-row items-center gap-2.5 group touch-target focus:ring-2 focus:ring-[#E0A96D] rounded-xl p-1" aria-label="Falcon Valley Home">
+                <span class="text-[#0F1419] group-hover:scale-105 transition-transform duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="lucide lucide-circle-help h-6 w-6">
+                        class="lucide lucide-circle-help h-7 w-7 text-[#0C131D]">
                         <circle cx="12" cy="12" r="10"></circle>
                         <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                         <path d="M12 17h.01"></path>
                     </svg>
                 </span>
-                <div class="flex flex-col justify-center items-center">
-                    <p class="text-[15px] font-bold text-white uppercase leading-tight">F a l c o n</p>
-                    <p class="text-[11px] font-semibold text-white uppercase leading-tight">V A L L E Y</p>
+                <div class="flex flex-col justify-center items-start text-[#0F1419] font-bold">
+                    <span class="tracking-widest text-[13px] sm:text-[15px] uppercase leading-none">F A L C O N</span>
+                    <span class="tracking-wider text-[10px] sm:text-[11px] uppercase leading-tight text-[#800020]">VALLEY</span>
+                </div>
+            </a>
+
+            <!-- nav -->
+            <nav class="hidden lg:flex items-center" aria-label="Primary Navigation">
+                <ul class="flex flex-row gap-6 lg:gap-8 items-center font-semibold text-[#0F1419] text-sm">
+                    <li>
+                        <a href="#solutions" class="py-2 hover:text-[#800020] transition-colors focus:outline-none focus:ring-2 focus:ring-[#E0A96D] rounded-lg px-2">Solution</a>
+                    </li>
+                    <li>
+                        <a href="#about" class="py-2 hover:text-[#800020] transition-colors focus:outline-none focus:ring-2 focus:ring-[#E0A96D] rounded-lg px-2">About</a>
+                    </li>
+                    <li>
+                        <a href="#capabilities" class="py-2 hover:text-[#800020] transition-colors focus:outline-none focus:ring-2 focus:ring-[#E0A96D] rounded-lg px-2">Our Capabilities</a>
+                    </li>
+                    <li>
+                        <a href="#markets" class="py-2 hover:text-[#800020] transition-colors focus:outline-none focus:ring-2 focus:ring-[#E0A96D] rounded-lg px-2">Market</a>
+                    </li>
+                    <li>
+                        <a href="#faq" class="py-2 hover:text-[#800020] transition-colors focus:outline-none focus:ring-2 focus:ring-[#E0A96D] rounded-lg px-2">FAQ</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="flex flex-row items-center gap-2 sm:gap-3">
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center font-semibold text-[#F8F6F0] bg-[#0C131D] hover:bg-[#1E293B] active:scale-95 transition-all text-xs sm:text-sm min-h-[48px] px-5 py-2.5 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#E0A96D]">
+                    Request a Demo
+                </a>
+
+                <div class="relative">
+                    <select name="language" id="language" aria-label="Select Language"
+                        class="appearance-none bg-white/80 hover:bg-white text-center font-semibold border border-[#0C131D]/20 text-[#0C131D] text-xs sm:text-sm min-w-[48px] min-h-[48px] px-3 py-2 rounded-xl cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-[#E0A96D] transition-colors">
+                        <option value="en">EN</option>
+                        <option value="fa">FA</option>
+                    </select>
+                </div>
+
+                <!-- burger menu button -->
+                <button id="mobile-menu-button" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-menu"
+                    class="lg:hidden flex items-center justify-center min-w-[48px] min-h-[48px] p-2 rounded-xl text-[#0C131D] hover:bg-[#0C131D]/10 active:bg-[#0C131D]/15 transition-colors focus:outline-none focus:ring-2 focus:ring-[#E0A96D]">
+                    <svg id="hamburger-icon" class="w-6 h-6 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="close-icon" class="w-6 h-6 hidden transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- mobile menu drawer -->
+        <div id="mobile-menu" class="menu-closed fixed inset-x-0 top-[73px] bg-[#0C131D]/95 backdrop-blur-xl text-white z-50 border-b border-white/10 lg:hidden shadow-2xl">
+            <div class="flex flex-col p-6 gap-6 max-w-md mx-auto">
+                <nav aria-label="Mobile Navigation">
+                    <ul class="flex flex-col gap-2 font-medium text-base">
+                        <li>
+                            <a href="#solutions" class="mobile-nav-link flex items-center min-h-[48px] px-4 rounded-xl hover:bg-white/10 transition-colors">Solution</a>
+                        </li>
+                        <li>
+                            <a href="#about" class="mobile-nav-link flex items-center min-h-[48px] px-4 rounded-xl hover:bg-white/10 transition-colors">About</a>
+                        </li>
+                        <li>
+                            <a href="#capabilities" class="mobile-nav-link flex items-center min-h-[48px] px-4 rounded-xl hover:bg-white/10 transition-colors">Our Capabilities</a>
+                        </li>
+                        <li>
+                            <a href="#markets" class="mobile-nav-link flex items-center min-h-[48px] px-4 rounded-xl hover:bg-white/10 transition-colors">Market</a>
+                        </li>
+                        <li>
+                            <a href="#faq" class="mobile-nav-link flex items-center min-h-[48px] px-4 rounded-xl hover:bg-white/10 transition-colors">FAQ</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+                    <a href="#contact" class="mobile-nav-link flex items-center justify-center font-bold text-[#0C131D] bg-[#E0A96D] hover:bg-[#d49855] min-h-[48px] rounded-xl text-center transition-colors">
+                        Request a Demo
+                    </a>
                 </div>
             </div>
-            <p class="text-white text-[12px] opacity-80 line-clamp-3">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia numquam quod excepturi suscipit commodi nobis. Autem molestiae veritatis, natus, asperiores deserunt vero
-            </p>
         </div>
+    </header>
+    <!-- end make navbar -->
 
-        <!-- Part 2 -->
-        <div class="flex flex-col justify-start items-center text-center gap-3 p-3 w-full mx-auto">
+    <main class="flex-grow">
+        <!-- start banner -->
+        <section id="about" class="px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 w-full max-w-[1280px] mx-auto">
+            <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-8 lg:gap-12 w-full">
+                
+                <!-- text -->
+                <div class="w-full lg:w-1/2 flex flex-col text-left justify-center gap-4 sm:gap-6">
+                    <p class="font-bold text-sm sm:text-base uppercase tracking-widest text-[#800020]">About Us</p>
+                    
+                    <h1 class="font-serif font-bold text-[#0F1419] text-3xl sm:text-4xl lg:text-5xl leading-tight sm:leading-tight">
+                        Falcon Valley
+                    </h1>
+                    
+                    <p class="text-[#5C646D] text-base sm:text-lg leading-relaxed max-w-xl">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium quis cumque earum optio, libero dolore distinctio cum pariatur commodi nisi doloribus amet enim ex obcaecati rem eum esse aliquid eveniet.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                        <a href="#contact" class="inline-flex items-center justify-center font-bold text-white bg-[#0C131D] hover:bg-[#1E293B] hover:shadow-lg active:scale-95 transition-all text-xs sm:text-sm min-h-[48px] px-6 py-3 rounded-xl shadow-md text-center">
+                            Explore Capabilities
+                        </a>
+                        <a href="#contact" class="inline-flex items-center justify-center font-semibold text-[#0C131D] border border-[#0C131D]/30 hover:bg-[#0C131D]/10 hover:border-[#0C131D] active:scale-95 transition-all text-xs sm:text-sm min-h-[48px] px-6 py-3 rounded-xl text-center">
+                            Contact Our Team
+                        </a>
+                    </div>
+                </div>
+
+                <!-- pic -->
+                <div class="w-full lg:w-1/2 flex items-center justify-center">
+                    <img src="./images/image1.png" alt="Falcon Valley" class="w-full max-w-[600px] h-auto object-contain" loading="eager">
+                </div>
+            </div>
+        </section>
+        <!-- end make banner -->
+
+        <!-- start Our Core Capabilities -->
+        <section id="capabilities" class="px-4 sm:px-6 lg:px-8 py-6">
+            <div class="max-w-[1280px] mx-auto bg-[#0B131E] p-6 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl shadow-2xl text-white">
+                
+                <h2 class="font-serif text-[26px] sm:text-3xl lg:text-4xl text-white text-center mb-6 tracking-wide">Our Core Capabilities</h2>
+
+                <!-- 6 Columns Container -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-5 w-full">
+
+                    <!-- Card 1 -->
+                    <div class="flex flex-col items-center justify-start p-5 border border-[#1E293B] bg-[#0E1726]/60 hover:bg-[#0E1726] hover:border-[#E0A96D] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 rounded-2xl text-center group">
+                        <div class="my-3 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
+                                stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 52h32M20 46h24" />
+                                <path d="M22 46l3-18h14l3 18" />
+                                <path d="M23 34h18" />
+                                <path d="M20 28h24v-6l-4-4H24l-4 4v6z" />
+                                <path d="M32 10v4M26 13l2 3M38 13l-2 3" />
+                            </svg>
+                        </div>
+                        <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Digital<br>Strategy</h3>
+                        <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
+                            <li>First Text</li>
+                            <li>Second Text</li>
+                            <li>Third Text</li>
+                            <li>Fourth Text</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="flex flex-col items-center justify-start p-5 border border-[#1E293B] bg-[#0E1726]/60 hover:bg-[#0E1726] hover:border-[#E0A96D] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 rounded-2xl text-center group">
+                        <div class="my-3 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
+                                stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M32 8l18 8v16c0 12-8 20-18 24C22 52 14 44 14 32V16l18-8z" />
+                                <circle cx="32" cy="30" r="7" />
+                                <circle cx="32" cy="30" r="2" fill="#E0A96D" />
+                                <path d="M32 17v3M32 40v3M19 30h3M42 30h3" />
+                            </svg>
+                        </div>
+                        <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Data &<br>Analytics</h3>
+                        <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
+                            <li>First Text</li>
+                            <li>Second Text</li>
+                            <li>Third Text</li>
+                            <li>Fourth Text</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="flex flex-col items-center justify-start p-5 border border-[#1E293B] bg-[#0E1726]/60 hover:bg-[#0E1726] hover:border-[#E0A96D] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 rounded-2xl text-center group">
+                        <div class="my-3 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
+                                stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 14c-3 0-5 2-5 5s2 5 5 5h32c3 0 5-2 5-5s-2-5-5-5H16z" />
+                                <path d="M16 40c-3 0-5 2-5 5s2 5 5 5h32c3 0 5-2 5-5s-2-5-5-5H16z" />
+                                <path d="M14 19v26M50 19v26" />
+                                <path d="M22 28h12M22 34h8" />
+                                <rect x="38" y="27" width="7" height="8" rx="1" />
+                            </svg>
+                        </div>
+                        <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Design &<br>Experience</h3>
+                        <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
+                            <li>First Text</li>
+                            <li>Second Text</li>
+                            <li>Third Text</li>
+                            <li>Fourth Text</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="flex flex-col items-center justify-start p-5 border border-[#1E293B] bg-[#0E1726]/60 hover:bg-[#0E1726] hover:border-[#E0A96D] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 rounded-2xl text-center group">
+                        <div class="my-3 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
+                                stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 10h24c6 0 10 4 10 10v24c0 6-4 10-10 10H20c-6 0-10-4-10-10V20c0-6 4-10 10-10z" />
+                                <path d="M25 24l-6 8 6 8" />
+                                <path d="M39 24l6 8-6 8" />
+                                <path d="M34 22l-4 20" />
+                            </svg>
+                        </div>
+                        <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Development<br>& Integration</h3>
+                        <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
+                            <li>First Text</li>
+                            <li>Second Text</li>
+                            <li>Third Text</li>
+                            <li>Fourth Text</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="flex flex-col items-center justify-start p-5 border border-[#1E293B] bg-[#0E1726]/60 hover:bg-[#0E1726] hover:border-[#E0A96D] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 rounded-2xl text-center group">
+                        <div class="my-3 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
+                                stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M32 8l18 10v20L32 48 14 38V18L32 8z" />
+                                <path d="M32 17l10 6v12l-10 6-10-6V23l10-6z" />
+                                <circle cx="32" cy="29" r="4" />
+                                <path d="M24 54h16M32 48v6" />
+                            </svg>
+                        </div>
+                        <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Marketing<br>& Growth</h3>
+                        <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
+                            <li>First Text</li>
+                            <li>Second Text</li>
+                            <li>Third Text</li>
+                            <li>Fourth Text</li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="flex flex-col items-center justify-start p-5 border border-[#1E293B] bg-[#0E1726]/60 hover:bg-[#0E1726] hover:border-[#E0A96D] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 rounded-2xl text-center group">
+                        <div class="my-3 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" fill="none"
+                                stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 22h8l4-6h12l4 6h8c3 0 5 2 5 5v20c0 3-2 5-5 5H14c-3 0-5-2-5-5V27c0-3 2-5 5-5z" />
+                                <circle cx="32" cy="34" r="9" />
+                                <circle cx="32" cy="34" r="4" />
+                                <circle cx="44" cy="27" r="1.5" fill="#E0A96D" />
+                            </svg>
+                        </div>
+                        <h3 class="text-white text-[15px] font-medium leading-tight mb-3">Support &<br>Services</h3>
+                        <ul class="flex flex-col justify-center items-center gap-1 text-[11px] text-[#A0AAB5]">
+                            <li>First Text</li>
+                            <li>Second Text</li>
+                            <li>Third Text</li>
+                            <li>Fourth Text</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <!-- end make Our Core Capabilities -->
+
+        <!-- Trust & Reliability -->
+        <section class="px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full max-w-[1280px] mx-auto">
             
-        </div>
+            <!-- Header -->
+            <div class="flex flex-col gap-2 w-full text-center mb-10 sm:mb-12">
+                <h2 class="text-[28px] sm:text-3xl lg:text-4xl text-[#0C131D] font-bold font-serif">Trust & Reliability</h2>
+                <p class="text-[14px] sm:text-base font-medium text-[#4A5568] max-w-[650px] mx-auto leading-relaxed">
+                    We are committed to the highest standards of security,<br class="hidden sm:block">
+                    transparency, and quality in everything we do.
+                </p>
+            </div>
 
-        <!-- Part 3 -->
-        <div class="flex flex-col justify-start items-center text-center gap-3 p-3 w-full mx-auto">
+            <!-- Main Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 w-full items-center">
+
+                <!-- Left Side-->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6 lg:pr-10 lg:border-r border-slate-200">
+                    <img src="./images/image2.png" alt="Trust Pyramid" class="w-[180px] sm:w-[210px] h-auto object-contain shrink-0">
+
+                    <div class="flex flex-col justify-between gap-6 text-left py-2 w-full">
+                        <div>
+                            <h4 class="font-bold text-[#0C131D] text-[14px]">Security</h4>
+                            <p class="text-[11px] sm:text-xs text-[#64748B] mt-0.5">Advanced data protection<br>and privacy</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#0C131D] text-[14px]">Transparency</h4>
+                            <p class="text-[11px] sm:text-xs text-[#64748B] mt-0.5">Clear communication<br>and honest reporting</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#0C131D] text-[14px]">Quality</h4>
+                            <p class="text-[11px] sm:text-xs text-[#64748B] mt-0.5">Commitment to excellence<br>in every project</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex flex-col items-center justify-center gap-6 w-full">
+                    <h3 class="text-[22px] sm:text-2xl font-serif font-bold text-[#0C131D]">Trust Score</h3>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-10 w-full justify-center">
+                        <div class="relative w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center shrink-0">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                <path class="text-[#D3A075]" stroke-width="3" stroke="currentColor" fill="none"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="text-[#0C131D]" stroke-width="3.5" stroke-dasharray="78, 100"
+                                    stroke-linecap="round" stroke="currentColor" fill="none"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <div class="absolute flex flex-col items-center justify-center text-center">
+                                <span class="text-3xl font-bold text-[#0C131D] leading-none">78</span>
+                                <span class="text-[11px] text-[#64748B] font-semibold mt-1">/100</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Texts -->
+                        <div class="flex flex-col gap-3.5 text-left w-full max-w-[200px]">
+                            
+                            <div class="flex flex-row items-center gap-3">
+                                <div class="w-[70px] relative h-[5px] bg-[#A27246]/40 rounded-full mt-2.5 overflow-hidden">
+                                    <div class="w-full bg-[#A27246] absolute left-0 rounded-full h-full transition-all" style="width: 80%;"></div>
+                                </div>
+                                <span class="text-[13px] font-medium text-[#0C131D]">Security</span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="w-[70px] relative h-[5px] bg-[#A27246]/40 rounded-full mt-2.5 overflow-hidden">
+                                    <div class="w-full bg-[#A27246] absolute left-0 rounded-full h-full transition-all" style="width: 80%;"></div>
+                                </div>
+                                <span class="text-[13px] font-medium text-[#0C131D]">Transparency</span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="w-[70px] relative h-[5px] bg-[#A27246]/40 rounded-full mt-2.5 overflow-hidden">
+                                    <div class="w-full bg-[#A27246] absolute left-0 rounded-full h-full transition-all" style="width: 80%;"></div>
+                                </div>
+                                <span class="text-[13px] font-medium text-[#0C131D]">Quality</span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="w-[70px] relative h-[5px] bg-[#A27246]/40 rounded-full mt-2.5 overflow-hidden">
+                                    <div class="w-full bg-[#A27246] absolute left-0 rounded-full h-full transition-all" style="width: 80%;"></div>
+                                </div>
+                                <span class="text-[13px] font-medium text-[#0C131D]">Reliability</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- end Trust & Reliability -->
+
+        <!-- start Markets & Industries -->
+        <section id="markets" class="px-4 sm:px-6 lg:px-8 py-10 w-full max-w-[1280px] mx-auto">
+            <div class="flex flex-col justify-center items-center gap-3 w-full h-fit text-center mb-6">
+                <h1 class="font-bold text-[28px] sm:text-3xl text-[#0C131D] font-serif">Markets & Industries</h1>
+                <p class="font-semibold text-[14px] sm:text-base text-[#0C131D]/90 leading-relaxed">We deliver innovative solutions across a wide range of industries.</p>
+            </div>
+
+            <!-- Swiper -->
+            <div class="swiper mySwiper w-full h-[350px]">
+                <div class="swiper-wrapper">
+                    
+                    <!-- slide 1 -->
+                    <div class="swiper-slide flex flex-col items-center gap-3">
+                        <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
+                            style="background-image: url('./images/image4.png');">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
+                                <span class="z-10 text-white text-[18px] font-bold">
+                                    Retail
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex justify-center p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- slide 2 -->
+                    <div class="swiper-slide flex flex-col items-center gap-3">
+                        <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
+                            style="background-image: url('./images/image5.png');">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
+                                <span class="z-10 text-white text-[18px] font-bold">
+                                    Retail
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex justify-center p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- slide 3 -->
+                    <div class="swiper-slide flex flex-col items-center gap-3">
+                        <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
+                            style="background-image: url('./images/image6.png');">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
+                                <span class="z-10 text-white text-[18px] font-bold">
+                                    Retail
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex justify-center p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- slide 4 -->
+                    <div class="swiper-slide flex flex-col items-center gap-3">
+                        <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
+                            style="background-image: url('./images/image4.png');">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
+                                <span class="z-10 text-white text-[18px] font-bold">
+                                    Retail
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex justify-center p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- slide 5 -->
+                    <div class="swiper-slide flex flex-col items-center gap-3">
+                        <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
+                            style="background-image: url('./images/image5.png');">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
+                                <span class="z-10 text-white text-[18px] font-bold">
+                                    Retail
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex justify-center p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- slide 6 -->
+                    <div class="swiper-slide flex flex-col items-center gap-3">
+                        <div class="relative w-full h-[300px] rounded-2xl overflow-hidden bg-cover bg-center shadow-md"
+                            style="background-image: url('./images/image6.png');">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end justify-center pb-4">
+                                <span class="z-10 text-white text-[18px] font-bold">
+                                    Retail
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex justify-center p-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                stroke="#C59B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="swiper-pagination" style="display: none;"></div>
+
+                <!-- left button -->
+                <div class="swiper-button-prev">
+                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" height="16" width="16">
+                        <path d="M4.2 7.3 L9.5 2.0 C9.7 1.8 10.0 1.8 10.2 2.0 C10.4 2.2 10.4 2.5 10.2 2.7 L5.4 7.5 L10.2 12.3 C10.4 12.5 10.4 12.8 10.2 13.0 C10.0 13.2 9.7 13.2 9.5 13.0 L4.2 7.7 C4.1 7.6 4.0 7.5 4.0 7.5 C4.0 7.5 4.1 7.4 4.2 7.3 Z" fill="#000000"></path>
+                    </svg>
+                </div>
+
+                <!-- right button -->
+                <div class="swiper-button-next">
+                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" height="16" width="16">
+                        <path d="M11.8 7.3 L6.5 2.0 C6.3 1.8 6.0 1.8 5.8 2.0 C5.6 2.2 5.6 2.5 5.8 2.7 L10.6 7.5 L5.8 12.3 C5.6 12.5 5.6 12.8 5.8 13.0 C6.0 13.2 6.3 13.2 6.5 13.0 L11.8 7.7 C11.9 7.6 12.0 7.5 12.0 7.5 C12.0 7.5 11.9 7.4 11.8 7.3 Z" fill="#000000"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+        <!-- end Markets & Industries -->
+
+        <!-- start Our Systems box -->
+        <section id="solutions" class="px-4 sm:px-6 lg:px-8 py-10 w-full max-w-[1200px] mx-auto">
+            <div class="flex flex-col justify-center items-center gap-3 w-full h-fit text-center mb-6">
+                <h1 class="font-bold text-[28px] sm:text-3xl text-[#0C131D] font-serif">Our Systems</h1>
+                <p class="font-semibold text-[16px] sm:text-base text-[#0C131D]/90 leading-relaxed">Integrated solutions designed to
+                    streamline, <br class="hidden sm:block"> secure, and scale your operations.</p>
+            </div>
+
+            <!-- Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                
+                <!-- Card 1 -->
+                <div class="flex flex-col justify-center items-center gap-3 p-6 rounded-xl border border-slate-300 w-full text-center hover:border-[#E0A96D] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 bg-white/40 hover:bg-white/90 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none"
+                        stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:scale-110 transition-transform duration-300">
+                        <circle cx="32" cy="14" r="4" />
+                        <circle cx="32" cy="14" r="1.5" fill="#E0A96D" />
+                        <circle cx="32" cy="27" r="6" />
+                        <path d="M20 44c0-7 5-11 12-11s12 4 12 11" />
+                        <path d="M14 36v8c0 2 2 4 4 4h4" />
+                        <path d="M50 36v8c0 2-2 4-4 4h-4" />
+                    </svg>
+
+                    <h3 class="font-bold text-[18px] text-[#0C131D] font-serif">Data & Analytics</h3>
+                    <p class="font-medium text-[15px] text-[#0C131D]/80 leading-relaxed">
+                        Transforming data into <br class="hidden sm:block"> actionable insights
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flex flex-col justify-center items-center gap-3 p-6 rounded-xl border border-slate-300 w-full text-center hover:border-[#E0A96D] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 bg-white/40 hover:bg-white/90 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none"
+                        stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:scale-110 transition-transform duration-300">
+                        <path d="M32 10l18 8v14c0 12-8 20-18 24C22 52 14 44 14 32V18l18-8z" />
+                        <path d="M32 18l11 5v9c0 8-5 13-11 16-6-3-11-8-11-16v-9l11-5z" />
+                        <circle cx="32" cy="32" r="3.5" />
+                        <circle cx="32" cy="32" r="1.5" fill="#E0A96D" />
+                    </svg>
+
+                    <h3 class="font-bold text-[18px] text-[#0C131D] font-serif">Security & Compliance</h3>
+                    <p class="font-medium text-[15px] text-[#0C131D]/80 leading-relaxed">
+                        Ensuring security and <br class="hidden sm:block"> reductory complance
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flex flex-col justify-center items-center gap-3 p-6 rounded-xl border border-slate-300 w-full text-center hover:border-[#E0A96D] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 bg-white/40 hover:bg-white/90 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none"
+                        stroke="#E0A96D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:scale-110 transition-transform duration-300">
+                        <path d="M32 10l16 9v18l-16 9-16-9V19l16-9z" />
+                        <circle cx="32" cy="28" r="8" />
+                        <circle cx="32" cy="28" r="3" fill="#E0A96D" />
+                        <path d="M32 10v9M32 37v9M16 19l8 5M48 19l-8 5M16 37l8-5M48 37l-8-5" />
+                    </svg>
+
+                    <h3 class="font-bold text-[18px] text-[#0C131D] font-serif">Automation & Optimization</h3>
+                    <p class="font-medium text-[15px] text-[#0C131D]/80 leading-relaxed">
+                        Streamlining operation <br class="hidden sm:block"> for maximum elfiency
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- end Our Systems box -->
+
+        <!-- start frequently asked questions -->
+        <section id="faq" class="w-full max-w-[1200px] mx-auto mt-6 px-4 sm:px-6 dir-ltr">
+            <h2 class="text-[28px] sm:text-3xl font-serif text-center font-bold text-[#0C131D] mb-8">
+                Frequently Asked Questions
+            </h2>
+
+            <div class="w-full border border-gray-300 rounded-2xl overflow-hidden divide-y divide-gray-200 bg-white/60">
+
+                <!-- Question 1 -->
+                <details class="faq-details group p-5 transition-colors duration-300 hover:bg-gray-50/60">
+                    <summary class="flex items-center justify-between cursor-pointer list-none select-none pl-4 min-h-[48px]">
+                        <span class="flex items-center gap-4">
+                            <span class="faq-plus inline-block text-xl font-bold text-gray-700 transition-transform duration-300 ease-in-out origin-center">+</span>
+                            <span class="font-medium text-gray-800 text-lg">What services does Falcon Valley offer?</span>
+                        </span>
+                        <svg class="faq-arrow w-5 h-5 text-gray-500 transition-transform duration-300 ease-in-out origin-center" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="faq-answer grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+                        <div class="overflow-hidden pl-11 text-gray-600 text-sm leading-relaxed pr-4">
+                            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Natus incidunt in totam ea reprehenderit distinctio a commodi repudiandae dolor qui perspiciatis sapiente sed quisquam unde, quaerat voluptatibus repellat beatae praesentium.
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Question 2 -->
+                <details class="faq-details group p-5 transition-colors duration-300 hover:bg-gray-50/60">
+                    <summary class="flex items-center justify-between cursor-pointer list-none select-none pl-4 min-h-[48px]">
+                        <span class="flex items-center gap-4">
+                            <span class="faq-plus inline-block text-xl font-bold text-gray-700 transition-transform duration-300 ease-in-out origin-center">+</span>
+                            <span class="font-medium text-gray-800 text-lg">How long does a typical project take?</span>
+                        </span>
+                        <svg class="faq-arrow w-5 h-5 text-gray-500 transition-transform duration-300 ease-in-out origin-center" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="faq-answer grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+                        <div class="overflow-hidden pl-11 text-gray-600 text-sm leading-relaxed pr-4">
+                            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Doloremque omnis nostrum molestiae blanditiis enim nulla officia ex ducimus facilis aperiam? Neque omnis atque perspiciatis tempore sit aliquam minima voluptatem quisquam?
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Question 3 -->
+                <details class="faq-details group p-5 transition-colors duration-300 hover:bg-gray-50/60">
+                    <summary class="flex items-center justify-between cursor-pointer list-none select-none pl-4 min-h-[48px]">
+                        <span class="flex items-center gap-4">
+                            <span class="faq-plus inline-block text-xl font-bold text-gray-700 transition-transform duration-300 ease-in-out origin-center">+</span>
+                            <span class="font-medium text-gray-800 text-lg">Can you customize solutions for our business?</span>
+                        </span>
+                        <svg class="faq-arrow w-5 h-5 text-gray-500 transition-transform duration-300 ease-in-out origin-center" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="faq-answer grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+                        <div class="overflow-hidden pl-11 text-gray-600 text-sm leading-relaxed pr-4">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsa vel, ducimus quo atque nobis ipsum necessitatibus, quam eum delectus, vero dolorem! Officiis inventore nisi labore veritatis illum, sint harum perferendis?
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Question 4 -->
+                <details class="faq-details group p-5 transition-colors duration-300 hover:bg-gray-50/60">
+                    <summary class="flex items-center justify-between cursor-pointer list-none select-none pl-4 min-h-[48px]">
+                        <span class="flex items-center gap-4">
+                            <span class="faq-plus inline-block text-xl font-bold text-gray-700 transition-transform duration-300 ease-in-out origin-center">+</span>
+                            <span class="font-medium text-gray-800 text-lg">Do you provide ongoing support?</span>
+                        </span>
+                        <svg class="faq-arrow w-5 h-5 text-gray-500 transition-transform duration-300 ease-in-out origin-center" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+                    <div class="faq-answer grid grid-rows-[0fr] transition-all duration-300 ease-in-out">
+                        <div class="overflow-hidden pl-11 text-gray-600 text-sm leading-relaxed pr-4">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae odio sit officia quo veniam expedita, adipisci facere soluta in, aut accusamus saepe dolor aperiam harum vitae molestias animi laborum eum!
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+        <!-- end frequently asked questions -->
+
+        <!-- start Bottom Banner -->
+        <section id="contact" class="px-4 sm:px-6 lg:px-8 py-4">
+            <div class="max-w-[1300px] rounded-2xl mx-auto mt-6 min-h-[200px] overflow-hidden"
+                style="background: url('./images/bannerimage2.png') center center no-repeat; background-size: cover;">
+                <div class="w-full h-full flex flex-col py-6 px-4 bg-gradient-to-t from-black/80 via-black/30 to-transparent gap-4 justify-center items-center text-center">
+                    <p class="font-bold text-white text-2xl sm:text-3xl">
+                        Ready Elevate Your business?
+                    </p>
+                    <p class="text-white text-sm">Partner with Falcony Valley and turn your vision into reality.</p>
+                    <button class="w-[200px] min-h-[48px] font-semibold text-center cursor-pointer rounded-xl mt-3 text-[#0C131D]"
+                        style="background-color: #e9ac6a;">Request a Demo</button>
+                </div>
+            </div>
+        </section>
+        <!-- end bottom banner -->
+    </main>
+
+    <!-- start footer -->
+    <footer class="max-w-[1400px] w-full mx-auto rounded-xl p-6 mt-10" style="background: linear-gradient(180deg, #0b1520 0%, #060b11 100%);">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full text-white">
             
+            <!-- Part 1 -->
+            <div class="flex flex-col text-left gap-3 p-3 w-full mx-auto" style="max-width: 350px;">
+                <div class="flex flex-row justify-start items-center gap-2">
+                    <span class="text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-circle-help h-6 w-6">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <path d="M12 17h.01"></path>
+                        </svg>
+                    </span>
+                    <div class="flex flex-col justify-center items-center">
+                        <p class="text-[15px] font-bold text-white uppercase leading-tight">F a l c o n</p>
+                        <p class="text-[11px] font-semibold text-white uppercase leading-tight">V A L L E Y</p>
+                    </div>
+                </div>
+                <p class="text-white text-[12px] opacity-80 line-clamp-3">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia numquam quod excepturi suscipit commodi nobis. Autem molestiae veritatis, natus, asperiores deserunt vero
+                </p>
+            </div>
+
+            <!-- Part 2 -->
+            <div class="flex flex-col justify-start items-start text-left gap-2 p-3 w-full mx-auto">
+                <p class="text-white font-bold text-[14px] mb-1">Quick Links</p>
+                <a href="#solutions" class="text-white/80 text-[12px] hover:text-[#E0A96D] transition-colors">Solution</a>
+                <a href="#about" class="text-white/80 text-[12px] hover:text-[#E0A96D] transition-colors">About Us</a>
+                <a href="#capabilities" class="text-white/80 text-[12px] hover:text-[#E0A96D] transition-colors">Capabilities</a>
+                <a href="#markets" class="text-white/80 text-[12px] hover:text-[#E0A96D] transition-colors">Markets</a>
+                <a href="#faq" class="text-white/80 text-[12px] hover:text-[#E0A96D] transition-colors">FAQ</a>
+            </div>
+
+            <!-- Part 3 -->
+            <div class="flex flex-col justify-start items-start text-left gap-2 p-3 w-full mx-auto">
+                <p class="text-white font-bold text-[14px] mb-1">Capabilities</p>
+                <a href="#capabilities" class="text-white/80 text-[12px] hover:text-[#E0A96D] transition-colors">Digital Strategy</a>
+                <a href="#capabilities" class="text-white/80 text-[12px] hover:text-[#E0A96D] transition-colors">Data & Analytics</a>
+                <a href="#capabilities" class="text-white/80 text-[12px] hover:text-[#E0A96D] transition-colors">Design & Experience</a>
+                <a href="#capabilities" class="text-white/80 text-[12px] hover:text-[#E0A96D] transition-colors">Development</a>
+            </div>
+
+            <!-- Part 4 -->
+            <div class="flex flex-col justify-start items-start text-left gap-2 p-3 w-full mx-auto">
+                <p class="text-white font-bold text-[14px] mb-1">Contact</p>
+                <p class="text-white/80 text-[12px]">info@falconvalley.com</p>
+                <p class="text-white/80 text-[12px]">+98 9190000000</p>
+                <a href="#contact" class="mt-2 inline-flex items-center justify-center bg-[#E0A96D] text-[#0C131D] text-[12px] font-bold py-2 px-4 rounded-xl min-h-[40px] hover:bg-[#d49855] transition-colors">Request a Demo</a>
+            </div>
+
         </div>
+    </footer>
+    <!-- end footer -->
 
-        <!-- Part 4 -->
-        <div class="flex flex-col justify-start items-center text-center gap-3 p-3 w-full mx-auto">
-            
-        </div>
-
-    </div>
-</footer>
-
+    <!-- Swiper JS -->
     <script src="./node_modules/swiper/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+
+    <!-- Initialize Swiper -->
+    <script>
+        const swiper = new Swiper('.mySwiper', {
+            slidesPerView: 2,
+            spaceBetween: 16,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 3,
+                    spaceBetween: 16,
+                },
+                768: {
+                    slidesPerView: 4,
+                    spaceBetween: 18,
+                },
+                1024: {
+                    slidesPerView: 5,
+                    spaceBetween: 20,
+                },
+            },
+        });
+
+        // Mobile menu toggle
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('menu-open');
+            if (isOpen) {
+                mobileMenu.classList.remove('menu-open');
+                mobileMenu.classList.add('menu-closed');
+                hamburgerIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                menuButton.setAttribute('aria-expanded', 'false');
+            } else {
+                mobileMenu.classList.remove('menu-closed');
+                mobileMenu.classList.add('menu-open');
+                hamburgerIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+                menuButton.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        menuButton.addEventListener('click', toggleMenu);
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileMenu.classList.contains('menu-open')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('menu-open')) {
+                toggleMenu();
+            }
+        });
+    </script>
 </body>
 
 </html>
